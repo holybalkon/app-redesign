@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BridgeLocal — Platform Redesign</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../design-system/tokens.css?v=20261215e" />
+  <link rel="stylesheet" href="../design-system/components.css?v=20261215e" />
+  <link rel="stylesheet" href="styles.css?v=20261215g" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- LEFT SIDEBAR (1:1 Prod Navigation + Expandable Groups) -->
+    <aside class="app-sidebar" id="app-sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <a href="#dashboard" id="logo-home" style="display: inline-flex; align-items: center; text-decoration: none;">
+          <img src="../logo.svg" alt="BridgeLocal" height="19" class="app-logo-full app-logo-img" />
+          <img src="../icon logo.svg" alt="BL" height="22" class="app-logo-icon" />
+        </a>
+        <button class="collapse-btn" id="btn-collapse" title="Collapse sidebar" aria-label="Collapse sidebar">
+          <svg class="bl-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-scroll">
+        <button class="nav-link is-active" data-nav="dashboard">
+          <span class="nav-link-left"><span class="nav-icon" data-icon="dashboard"></span><span class="nav-label">Dashboard</span></span>
+        </button>
+        <button class="nav-link" data-nav="projects">
+          <span class="nav-link-left"><span class="nav-icon" data-icon="projects"></span><span class="nav-label">Projects</span></span>
+        </button>
+        <button class="nav-link" data-nav="client-portal">
+          <span class="nav-link-left"><span class="nav-icon" data-icon="portal"></span><span class="nav-label">Client Portal</span></span>
+        </button>
+        <button class="nav-link" data-nav="chat">
+          <span class="nav-link-left"><span class="nav-icon" data-icon="chat"></span><span class="nav-label">Chat</span></span>
+        </button>
+
+        <!-- CRM Group -->
+        <div class="nav-group" data-group="crm">
+          <button class="nav-link nav-group-toggle" type="button">
+            <span class="nav-link-left"><span class="nav-icon" data-icon="crm"></span><span class="nav-label">CRM</span></span>
+            <span class="nav-chevron" data-icon="chevronRight"></span>
+          </button>
+          <div class="nav-sublist">
+            <button class="nav-sublink" data-nav="leads">Leads</button>
+            <button class="nav-sublink" data-nav="forms">Forms</button>
+            <button class="nav-sublink" data-nav="form-insights">Form Insights</button>
+          </div>
+        </div>
+
+        <button class="nav-link" data-nav="business-scan">
+          <span class="nav-link-left"><span class="nav-icon" data-icon="scan"></span><span class="nav-label">Business Scan</span></span>
+        </button>
+        <button class="nav-link" data-nav="scheduler">
+          <span class="nav-link-left"><span class="nav-icon" data-icon="scheduler"></span><span class="nav-label">Scheduler</span></span>
+        </button>
+
+        <!-- Search & SEO Group -->
+        <div class="nav-group" data-group="seo">
+          <button class="nav-link nav-group-toggle" type="button">
+            <span class="nav-link-left"><span class="nav-icon" data-icon="search"></span><span class="nav-label">Search &amp; SEO</span></span>
+            <span class="nav-chevron" data-icon="chevronRight"></span>
+          </button>
+          <div class="nav-sublist">
+            <button class="nav-sublink" data-nav="seo-projects">SEO Projects</button>
+            <button class="nav-sublink" data-nav="keyword-tracking">Keyword Tracking</button>
+            <button class="nav-sublink" data-nav="ai-visibility">AI Visibility</button>
+            <button class="nav-sublink" data-nav="ai-readiness">AI Readiness</button>
+            <button class="nav-sublink" data-nav="ai-prompt-studio">AI Prompt Studio</button>
+          </div>
+        </div>
+
+        <!-- Local Presence Group -->
+        <div class="nav-group" data-group="presence">
+          <button class="nav-link nav-group-toggle" type="button">
+            <span class="nav-link-left"><span class="nav-icon" data-icon="presence"></span><span class="nav-label">Local Presence</span></span>
+            <span class="nav-chevron" data-icon="chevronRight"></span>
+          </button>
+          <div class="nav-sublist">
+            <button class="nav-sublink" data-nav="grid-scan">Grid Scan</button>
+            <button class="nav-sublink" data-nav="listings">Listings</button>
+          </div>
+        </div>
+
+        <!-- Traffic & Ads Group -->
+        <div class="nav-group" data-group="traffic">
+          <button class="nav-link nav-group-toggle" type="button">
+            <span class="nav-link-left"><span class="nav-icon" data-icon="traffic"></span><span class="nav-label">Traffic &amp; Ads</span></span>
+            <span class="nav-chevron" data-icon="chevronRight"></span>
+          </button>
+          <div class="nav-sublist">
+            <button class="nav-sublink" data-nav="ads">Ads</button>
+            <button class="nav-sublink" data-nav="analytics">Google Analytics</button>
+            <button class="nav-sublink" data-nav="organic-conversions">Organic Conversions</button>
+          </div>
+        </div>
+
+        <button class="nav-link" data-nav="tools">
+          <span class="nav-link-left"><span class="nav-icon" data-icon="tools"></span><span class="nav-label">Tools</span></span>
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="nav-link" data-nav="admin-tools">
+          <span class="nav-link-left"><span class="nav-icon" data-icon="admin"></span><span class="nav-label">Admin Tools</span></span>
+        </button>
+        <button class="nav-link" data-nav="docs">
+          <span class="nav-link-left"><span class="nav-icon" data-icon="docs"></span><span class="nav-label">Kobzza Docs</span></span>
+        </button>
+        <a class="nav-link" href="../design-system/index.html">
+          <span class="nav-link-left"><span class="nav-icon" data-icon="design"></span><span class="nav-label">Design System</span></span>
+        </a>
+        <button class="nav-link" data-nav="settings">
+          <span class="nav-link-left"><span class="nav-icon" data-icon="settings"></span><span class="nav-label">Settings</span></span>
+        </button>
+
+        <div class="ws-account-meta" title="Active workspace">
+          <span class="ws-avatar">A</span>
+          <div style="display: flex; flex-direction: column; min-width: 0;">
+            <span class="ws-name" style="font-size: 12.5px; font-weight: 600; color: var(--text-primary);">SEO Kobzza</span>
+            <span class="ws-name" style="font-size: 11px; color: var(--text-muted);">Agency Workspace</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <div class="app-sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- MAIN CONTENT -->
+    <div class="app-main">
+      <div class="app-watermark" aria-hidden="true">Bridge local</div>
+      <header class="app-topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="btn-mobile-menu" type="button" title="Open menu" aria-label="Open navigation">
+            <svg class="bl-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <span class="bl-seo-pill">SEO</span>
+          <h1 class="topbar-title" id="topbar-title">Dashboard</h1>
+          <span class="bl-badge bl-badge-tint" id="topbar-badge" style="display: none;"></span>
+        </div>
+        <div class="topbar-right">
+          <button class="bl-cmdk-trigger" id="btn-cmdk" type="button" title="Quick jump (Ctrl+K)">
+            <span data-icon="search" style="display:inline-flex;"></span>
+            <span>Quick jump…</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <button class="bl-btn bl-btn-primary bl-btn-sm" id="btn-task-tracker">Task Tracker</button>
+          <div class="bl-dropdown" id="topbar-ws-dd">
+            <button class="bl-dropdown-trigger topbar-ws-trigger" type="button" aria-label="Switch account">
+              <span id="topbar-ws-label">SEO Kobzza</span>
+              <span class="bl-dropdown-chevron" data-icon="chevronDown"></span>
+            </button>
+            <div class="bl-dropdown-menu align-right">
+              <button class="bl-dropdown-item is-selected" type="button" data-ws-pick="SEO Kobzza">
+                <span>SEO Kobzza &middot; Personal</span>
+                <span class="bl-dropdown-check">&#10003;</span>
+              </button>
+              <button class="bl-dropdown-item" type="button" data-ws-pick="Aquatech Group">
+                <span>Aquatech Waterproofing &middot; Group</span>
+              </button>
+              <button class="bl-dropdown-item" type="button" data-ws-pick="Canadian Choice">
+                <span>Canadian Choice &middot; Group</span>
+              </button>
+            </div>
+          </div>
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <button class="lang-btn is-active" data-lang="en">EN</button>
+            <button class="lang-btn" data-lang="ua">UA</button>
+          </div>
+          <button class="icon-btn" id="btn-theme" title="Toggle Dark Mode" aria-label="Toggle Dark Mode" data-icon="moon"></button>
+          <button class="balance-pill" id="btn-balance">Balance &bull; $47.51</button>
+        </div>
+      </header>
+
+      <main class="app-content" id="app-root"></main>
+
+      <footer class="app-footer-strip">
+        <div class="row-wrap" style="gap: 12px;">
+          <img src="../logo.svg" alt="BridgeLocal" height="16" class="app-logo-img" />
+          <span style="font-size: 12.5px; opacity: 0.8;">AI-Powered Local SEO Platform</span>
+        </div>
+        <span style="font-size: 12px; opacity: 0.75;">&copy; 2026 BridgeLocal &middot; Local Redesign Preview</span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="bl-cmdk-backdrop" id="cmdk-backdrop" aria-hidden="true">
+    <div class="bl-cmdk-dialog" role="dialog" aria-label="Quick Jump">
+      <div class="bl-cmdk-head">
+        <span data-icon="search" style="display:inline-flex;color:var(--text-muted);"></span>
+        <input id="cmdk-input" type="search" placeholder="Jump to any page, business, or project..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div class="bl-cmdk-list" id="cmdk-list"></div>
+    </div>
+  </div>
+
+  <div class="app-toast" id="app-toast" role="status" aria-live="polite"></div>
+
+  <script src="lottie.min.js?v=20261215e"></script>
+  <script src="animations-data.js?v=20261216c"></script>
+  <script src="icons.js?v=20261215e"></script>
+  <script src="data.js?v=20261215e"></script>
+  <script src="projects.js?v=20261215e"></script>
+  <script src="pages-core.js?v=20261215e"></script>
+  <script src="client-view.js?v=20261215e"></script>
+  <script src="pages-seo-detail.js?v=20261215e"></script>
+  <script src="pages-seo.js?v=20261215e"></script>
+  <script src="pages-traffic.js?v=20261215e"></script>
+  <script src="app.js?v=20261215h"></script>
+</body>
+</html>

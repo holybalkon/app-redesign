@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BridgeLocal — Client Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../design-system/tokens.css?v=20261215e" />
+  <link rel="stylesheet" href="../design-system/components.css?v=20261215e" />
+  <link rel="stylesheet" href="styles.css?v=20261215e" />
+</head>
+<body class="cp-client-body">
+  <!-- Full-width Standalone Client Platform Header -->
+  <header class="cp-standalone-header">
+    <div class="cp-standalone-header-inner">
+      <div class="row-wrap" style="gap: 10px;">
+        <a href="client.html?preview=3#home" style="display: inline-flex; align-items: center; text-decoration: none;">
+          <img src="../logo.svg" alt="BridgeLocal" height="19" class="app-logo-img" />
+        </a>
+        <span class="bl-badge bl-badge-tint" style="font-size: 11px;">Client Portal</span>
+      </div>
+      <div class="row-wrap" style="gap: 8px;">
+        <div class="cp-mode-pill" id="cp-preview-bar" role="region" aria-label="Preview status"></div>
+        <button type="button" class="bl-btn bl-btn-primary bl-btn-sm" id="cp-btn-quick-upload" style="height: 32px; font-size: 12px;">
+          + Upload photos
+        </button>
+        <a href="index.html?page=client-portal" class="bl-btn bl-btn-ghost bl-btn-sm" style="text-decoration: none; font-size: 12px; height: 32px;">
+          &larr; Agency View
+        </a>
+        <button class="icon-btn" id="cp-btn-theme" title="Toggle Dark Mode" aria-label="Toggle Dark Mode" style="width: 32px; height: 32px;"></button>
+        <div class="cp-user-chip" id="cp-user-chip" title="Signed in client">
+          <span class="cp-user-avatar" id="cp-user-avatar">CA</span>
+          <span class="cp-user-name" id="cp-user-name">Certified Alarms</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Centered Standalone Client Platform Workspace -->
+  <main class="cp-standalone-main" id="client-root"></main>
+
+  <div class="app-toast" id="app-toast" role="status" aria-live="polite"></div>
+
+  <script src="lottie.min.js?v=20261215e"></script>
+  <script src="animations-data.js?v=20261216c"></script>
+  <script src="icons.js?v=20261215e"></script>
+  <script src="client-view.js?v=20261216a"></script>
+</body>
+</html>
