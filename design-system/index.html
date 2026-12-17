@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BridgeLocal — Platform Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="components.css" />
+  <style>
+    /* Showcase Layout Styles */
+    .ds-hero {
+      background: var(--gradient-hero);
+      padding: 24px 24px 64px;
+      position: relative;
+      overflow: hidden;
+    }
+    .ds-watermark {
+      position: absolute;
+      bottom: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: clamp(5rem, 15vw, 13rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: rgba(46, 136, 244, 0.08);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+    }
+    .ds-nav {
+      max-width: var(--container-max);
+      margin: 0 auto 56px;
+      background: var(--bl-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 10px 14px 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-pill);
+      position: relative;
+      z-index: 2;
+    }
+    .ds-nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: var(--text-sm);
+      font-weight: var(--font-medium);
+    }
+    .ds-nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color var(--duration-fast);
+    }
+    .ds-nav-links a:hover {
+      color: var(--bl-purple-500);
+    }
+    .ds-hero-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    .ds-container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 56px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+    }
+    .ds-section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .ds-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .ds-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .ds-grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+    .ds-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+    /* Swatches */
+    .swatch {
+      background: var(--bl-white);
+      border: none;
+      border-radius: var(--radius-block);
+      box-shadow: none;
+      overflow: hidden;
+    }
+    .swatch-color {
+      height: 84px;
+      display: flex;
+      align-items: flex-end;
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+    }
+    .swatch-meta {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .swatch-name { font-size: var(--text-sm); font-weight: 600; }
+    .swatch-token { font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); }
+
+    /* Platform App Shell Preview */
+    .app-frame {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      background: var(--bl-gray-50);
+      border: none;
+      border-radius: var(--radius-block);
+      overflow: hidden;
+      box-shadow: none;
+      min-height: 520px;
+    }
+    .app-sidebar {
+      background: var(--bl-white);
+      border-right: 1px solid var(--border-default);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .app-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .app-nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--text-body);
+      text-decoration: none;
+    }
+    .app-nav-item.is-active {
+      background: var(--bl-purple-50);
+      color: var(--bl-purple-700);
+      font-weight: 600;
+    }
+    .app-main {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .app-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .score-ring {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: conic-gradient(var(--bl-purple-400) 0% 72%, var(--bl-gray-100) 72% 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .score-ring-inner {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--bl-white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: var(--text-lg);
+      line-height: 1;
+    }
+    .ds-footer {
+      background: var(--gradient-footer);
+      padding: 48px 24px;
+      text-align: center;
+      color: var(--text-primary);
+    }
+    @media (max-width: 820px) {
+      .app-frame { grid-template-columns: 1fr; }
+      .ds-nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO & FLOATING PILL NAVBAR -->
+  <header class="ds-hero">
+    <div class="ds-watermark">Bridge local</div>
+    <nav class="ds-nav" aria-label="Design System Navigation">
+      <div class="ds-row" style="gap: 10px;">
+        <img src="../../logo.svg" alt="BridgeLocal" height="20" />
+        <span class="bl-badge bl-badge-tint">Design System v1.4</span>
+      </div>
+      <ul class="ds-nav-links">
+        <li><a href="#colors">Colors</a></li>
+        <li><a href="#typography">Typography</a></li>
+        <li><a href="#components">Components</a></li>
+        <li><a href="#patterns">Patterns</a></li>
+        <li><a href="#platform">Platform UI</a></li>
+      </ul>
+      <div class="ds-row" style="gap: 8px;">
+        <a href="../index.html" class="bl-btn bl-btn-outline bl-btn-sm">App Redesign</a>
+        <a href="#components" class="bl-btn bl-btn-primary bl-btn-sm">Components</a>
+      </div>
+    </nav>
+
+    <div class="ds-hero-inner">
+      <div class="bl-eyebrow">
+        AI-Powered Local <span class="bl-seo-pill">SEO</span> Platform
+      </div>
+      <h1 class="bl-display">
+        Design System to <br /><strong>Dominate Local Search</strong>
+      </h1>
+      <p class="bl-body" style="max-width: 580px;">
+        Foundations, design tokens, and reusable UI components for the BridgeLocal platform — built for Google Business Profiles, Local Rank Tracking, Reputation Shield, and AI Visibility.
+      </p>
+      <div class="ds-row">
+        <a href="#colors" class="bl-btn bl-btn-accent bl-btn-lg">Explore Tokens</a>
+        <a href="#platform" class="bl-btn bl-btn-outline bl-btn-lg">Platform Workspace</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="ds-container">
+
+    <!-- 01. COLORS -->
+    <section id="colors">
+      <div class="ds-section-head">
+        <span class="bl-step-index">01 &rarr; FOUNDATIONS</span>
+        <h2 class="bl-h2">Color <span class="bl-text-accent">Palette</span></h2>
+        <p class="bl-body-sm">Signature lavender accent, deep ink contrast, crisp white surfaces, and semantic data-viz colors for geo-grids and AI visibility.</p>
+      </div>
+
+      <div class="ds-grid-4">
+        <div class="swatch">
+          <div class="swatch-color" style="background: #B983FF; color: #FFFFFF;">#B983FF</div>
+          <div class="swatch-meta">
+            <span class="swatch-name">Brand Lavender</span>
+            <span class="swatch-token">--bl-purple-400</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #A25EFF; color: #FFFFFF;">#A25EFF</div>
+          <div class="swatch-meta">
+            <span class="swatch-name">Lavender Hover</span>
+            <span class="swatch-token">--bl-purple-500</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #FAF5FF; color: #7224E8; border-bottom: 1px solid #E6D0FF;">#FAF5FF</div>
+          <div class="swatch-meta">
+            <span class="swatch-name">Lavender Tint</span>
+            <span class="swatch-token">--bl-purple-50</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #2E88F4; color: #FFFFFF;">#2E88F4</div>
+          <div class="swatch-meta">
+            <span class="swatch-name">Icon Brand Blue</span>
+            <span class="swatch-token">--bl-blue-500</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #111628; color: #FFFFFF;">#111628</div>
+          <div class="swatch-meta">
+            <span class="swatch-name">Deep Ink</span>
+            <span class="swatch-token">--bl-ink-900</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #F7F8FC; color: #111628; border-bottom: 1px solid #E4E7F0;">#F7F8FC</div>
+          <div class="swatch-meta">
+            <span class="swatch-name">Page Canvas</span>
+            <span class="swatch-token">--bg-canvas</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #22C55E; color: #FFFFFF;">#22C55E</div>
+          <div class="swatch-meta">
+            <span class="swatch-name">Top 3 / Success</span>
+            <span class="swatch-token">--bl-green-500</span>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background: #EF4444; color: #FFFFFF;">#EF4444</div>
+          <div class="swatch-meta">
+            <span class="swatch-name">Low Rank / Alert</span>
+            <span class="swatch-token">--bl-red-500</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. TYPOGRAPHY -->
+    <section id="typography">
+      <div class="ds-section-head">
+        <span class="bl-step-index">02 &rarr; FOUNDATIONS</span>
+        <h2 class="bl-h2">Typography &amp; <span class="bl-text-accent">Editorial Hierarchy</span></h2>
+        <p class="bl-body-sm">Inter serves as the unified typeface. Headlines pair Regular (400) and Bold (700) weights or highlight key phrases in signature lavender.</p>
+      </div>
+
+      <div class="bl-card" style="display: flex; flex-direction: column; gap: 24px;">
+        <div>
+          <span class="bl-caption">Display — 56px / 1.12 / Mixed 400 + 700</span>
+          <p class="bl-display" style="margin-top: 6px;">See how your business shows up in <strong>AI answers</strong></p>
+        </div>
+        <hr style="border: none; border-top: 1px solid var(--border-subtle); margin: 0;" />
+        <div>
+          <span class="bl-caption">Heading 2 — 32px / 1.25 / Bold + Lavender Accent</span>
+          <h2 class="bl-h2" style="margin-top: 6px;">Compare every feature <span class="bl-text-accent">side-by-side</span></h2>
+        </div>
+        <hr style="border: none; border-top: 1px solid var(--border-subtle); margin: 0;" />
+        <div class="ds-grid-2">
+          <div>
+            <span class="bl-caption">Heading 3 — 24px / SemiBold</span>
+            <h3 class="bl-h3" style="margin-top: 6px;">AI Visibility Score</h3>
+          </div>
+          <div>
+            <span class="bl-caption">Body — 16px / Regular / #4B5268</span>
+            <p class="bl-body" style="margin-top: 6px;">Track whether ChatGPT, Claude, Gemini, and Perplexity mention your business, cite your website, and recommend you over competitors.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. CORE COMPONENTS -->
+    <section id="components">
+      <div class="ds-section-head">
+        <span class="bl-step-index">03 &rarr; COMPONENTS</span>
+        <h2 class="bl-h2">Buttons, Controls &amp; <span class="bl-text-accent">Interactive States</span></h2>
+      </div>
+
+      <div class="ds-grid-2">
+        <!-- Buttons & Badges -->
+        <div class="bl-card" style="display: flex; flex-direction: column; gap: 24px;">
+          <div>
+            <span class="bl-caption">Pill Buttons</span>
+            <div class="ds-row" style="margin-top: 12px;">
+              <button class="bl-btn bl-btn-primary">Get Ranked Free</button>
+              <button class="bl-btn bl-btn-accent">Choose Plan</button>
+              <button class="bl-btn bl-btn-blue">Run Scan</button>
+              <button class="bl-btn bl-btn-outline">Login</button>
+              <button class="bl-btn bl-btn-ghost">See how it works</button>
+              <button class="bl-circle-btn" aria-label="Previous">&larr;</button>
+              <button class="bl-circle-btn is-active" aria-label="Next">&rarr;</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="bl-caption">Segmented Toggle</span>
+            <div style="margin-top: 12px;">
+              <div class="bl-segmented" id="billing-toggle">
+                <button class="bl-segmented-btn" data-mode="monthly">Monthly</button>
+                <button class="bl-segmented-btn is-active" data-mode="annual">
+                  Annual subscription <span class="bl-badge bl-badge-accent">Save 20%</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <span class="bl-caption">Status &amp; Semantic Badges</span>
+            <div class="ds-row" style="margin-top: 12px;">
+              <span class="bl-badge bl-badge-dark">POPULAR</span>
+              <span class="bl-badge bl-badge-accent">Share of Voice</span>
+              <span class="bl-badge bl-badge-success"><span class="bl-dot bl-dot-success"></span>Top 3 Rank</span>
+              <span class="bl-badge bl-badge-warning"><span class="bl-dot bl-dot-warning"></span>Rank 4–10</span>
+              <span class="bl-badge bl-badge-danger"><span class="bl-dot bl-dot-danger"></span>Suspension Alert</span>
+              <span class="bl-badge bl-badge-info">GBP Connected</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Controls -->
+        <div class="bl-card" style="display: flex; flex-direction: column; gap: 16px;">
+          <span class="bl-caption">Form Inputs &amp; Switches</span>
+          <div class="bl-field">
+            <label class="bl-label" for="demo-business">Business Location Name</label>
+            <input id="demo-business" class="bl-input" type="text" placeholder="e.g. Aquatech Waterproofing — Toronto" />
+          </div>
+          <div class="bl-field">
+            <label class="bl-label" for="demo-engine">Target AI Engine</label>
+            <select id="demo-engine" class="bl-select">
+              <option>All AI Engines (ChatGPT, Gemini, Claude, Perplexity)</option>
+              <option>ChatGPT</option>
+              <option>Google Gemini</option>
+              <option>Claude</option>
+              <option>Perplexity</option>
+            </select>
+          </div>
+          <div class="ds-row" style="justify-content: space-between; padding-top: 6px;">
+            <label class="bl-switch">
+              <input type="checkbox" checked />
+              <span>Automated GBP suspension alerts</span>
+            </label>
+            <label class="bl-switch">
+              <input type="checkbox" />
+              <span>Weekly PDF report</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search Pill & Filter Chips (FAQ / About / Case Studies) -->
+      <div class="bl-card" style="margin-top: 20px; display: flex; flex-direction: column; gap: 18px;">
+        <span class="bl-caption">Search Pill &amp; Category Filter Chips (Interactive)</span>
+        <div class="bl-search-pill">
+          <span class="bl-search-pill-icon">&#128269;</span>
+          <input type="search" placeholder="Search questions, keywords, or locations (e.g. Google Business Profile, AI visibility)..." />
+        </div>
+        <div class="bl-chip-group" id="demo-chips">
+          <button class="bl-chip bl-chip-lavender" type="button">All</button>
+          <button class="bl-chip bl-chip-lavender" type="button">Getting Started</button>
+          <button class="bl-chip bl-chip-lavender" type="button">Plans &amp; Billing</button>
+          <button class="bl-chip bl-chip-lavender" type="button">Local SEO &amp; Maps</button>
+          <button class="bl-chip bl-chip-lavender is-active" type="button">AI Visibility</button>
+          <button class="bl-chip bl-chip-lavender" type="button">Reputation Shield</button>
+        </div>
+        <div class="bl-chip-group">
+          <span class="bl-chip is-active">Leadership &amp; Heads (6)</span>
+          <span class="bl-chip">Management (3)</span>
+          <span class="bl-chip">SEO &amp; GEO (3)</span>
+          <span class="bl-chip">Design (2)</span>
+          <span class="bl-chip">Development (6)</span>
+        </div>
+      </div>
+
+      <!-- Accordion (Signature Active Lavender) -->
+      <div style="margin-top: 24px;">
+        <span class="bl-caption" style="display: block; margin-bottom: 12px;">Interactive Accordion (Active Lavender Pattern)</span>
+        <div class="bl-accordion" id="demo-accordion">
+          <div class="bl-accordion-item is-open">
+            <button class="bl-accordion-trigger" type="button">
+              <span class="bl-accordion-title">
+                <span class="bl-step-index">01 &rarr;</span>
+                What is AI Visibility Tracking?
+              </span>
+              <span>&#9662;</span>
+            </button>
+            <div class="bl-accordion-content">
+              AI Visibility Tracking scans ChatGPT, Gemini, Claude, and Perplexity for your core local service queries — showing whether your business is mentioned, cited as a source, and how you rank against local competitors.
+            </div>
+          </div>
+          <div class="bl-accordion-item">
+            <button class="bl-accordion-trigger" type="button">
+              <span class="bl-accordion-title">
+                <span class="bl-step-index">02 &rarr;</span>
+                Can I manage multiple business locations?
+              </span>
+              <span>&#9662;</span>
+            </button>
+            <div class="bl-accordion-content">
+              Yes. BridgeLocal Pro supports multi-location Canadian and North American businesses from a single workspace with unified reporting and per-location geo-grid heatmaps.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. EXTENDED UI PATTERNS (Audited Across All 9 Screens) -->
+    <section id="patterns" style="display: flex; flex-direction: column; gap: 32px;">
+      <div class="ds-section-head" style="margin-bottom: 0;">
+        <span class="bl-step-index">04 &rarr; PLATFORM PATTERNS</span>
+        <h2 class="bl-h2">Cards, Metrics &amp; <span class="bl-text-accent">Modular Blocks</span></h2>
+        <p class="bl-body-sm">Signature BridgeLocal layouts audited across Plans, AI Visibility, Reputation Shield, Case Studies, Reviews, About, and FAQ.</p>
+      </div>
+
+      <!-- Lavender Stat Strip -->
+      <div class="bl-stat-strip">
+        <div>
+          <div class="bl-stat-strip-num">10K+</div>
+          <div class="bl-stat-strip-label">Locations tracked</div>
+        </div>
+        <div>
+          <div class="bl-stat-strip-num">~75%</div>
+          <div class="bl-stat-strip-label">1-star review removal rate</div>
+        </div>
+        <div>
+          <div class="bl-stat-strip-num">30-min</div>
+          <div class="bl-stat-strip-label">Typical reporting speed</div>
+        </div>
+        <div>
+          <div class="bl-stat-strip-num">4 Engines</div>
+          <div class="bl-stat-strip-label">ChatGPT, Gemini, Claude, Perplexity</div>
+        </div>
+      </div>
+
+      <!-- Stacked Feature Deck (5-Step Color Ladder) -->
+      <div>
+        <span class="bl-caption" style="display: block; margin-bottom: 12px;">Stacked Feature Deck (5-Step Color Ladder)</span>
+        <div class="bl-deck">
+          <div class="bl-deck-item bl-deck-1">
+            <div>
+              <span class="bl-step-index" style="color: var(--bl-purple-300);">01 &rarr;</span>
+              <h4 class="bl-h4" style="color: var(--bl-white); margin-top: 2px;">Google Business Profiles</h4>
+            </div>
+            <span style="font-size: 13px; color: var(--text-on-dark-muted);">Manage your business information and profile activity from one workspace.</span>
+          </div>
+          <div class="bl-deck-item bl-deck-2">
+            <div>
+              <span class="bl-step-index" style="color: var(--bl-ink-900);">02 &rarr;</span>
+              <h4 class="bl-h4" style="margin-top: 2px;">Local Rank Tracking</h4>
+            </div>
+            <span style="font-size: 13px;">See where your business appears on Geo-Grid heatmaps for local searches.</span>
+          </div>
+          <div class="bl-deck-item bl-deck-3">
+            <div>
+              <span class="bl-step-index" style="color: var(--bl-purple-700);">03 &rarr;</span>
+              <h4 class="bl-h4" style="margin-top: 2px;">Review Management &amp; Reputation Shield</h4>
+            </div>
+            <span style="font-size: 13px;">Monitor customer feedback and escalate fake or spam reviews within 30 minutes.</span>
+          </div>
+          <div class="bl-deck-item bl-deck-4">
+            <div>
+              <span class="bl-step-index" style="color: var(--bl-purple-700);">04 &rarr;</span>
+              <h4 class="bl-h4" style="margin-top: 2px;">AI Visibility</h4>
+            </div>
+            <span style="font-size: 13px;">Track how your business appears in ChatGPT, Gemini, Claude, and Perplexity.</span>
+          </div>
+          <div class="bl-deck-item bl-deck-5">
+            <div>
+              <span class="bl-step-index">05 &rarr;</span>
+              <h4 class="bl-h4" style="margin-top: 2px;">Reports &amp; Insights</h4>
+            </div>
+            <span class="bl-body-sm">Turn performance data into clear executive PDFs and next steps.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top-Bar Accent Cards & Reputation Shield Problem Cards -->
+      <div class="ds-grid-2">
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <span class="bl-caption">Top-Bar Accent Category Cards (Reputation Shield)</span>
+          <div class="ds-grid-2" style="gap: 12px;">
+            <div class="bl-topbar-card">Fake Reviews</div>
+            <div class="bl-topbar-card">Spam Reviews</div>
+            <div class="bl-topbar-card">Competitor Attacks</div>
+            <div class="bl-topbar-card">Harassment / Abusive</div>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <span class="bl-caption">Risk / Problem Cards &amp; Big Lavender Metrics</span>
+          <div class="ds-grid-2" style="gap: 12px;">
+            <div class="bl-problem-card is-accent">
+              <span class="bl-icon-x">&times;</span>
+              <strong>Hundreds of potential customers may already see it</strong>
+            </div>
+            <div class="bl-problem-card">
+              <span class="bl-icon-x">&times;</span>
+              <div class="bl-big-stat">~4 day</div>
+              <span class="bl-body-sm">Current average removal time</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bento Metric Grid + Review Monitoring Cards -->
+      <div class="ds-grid-2">
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <span class="bl-caption">Bento Metric Grid (Case Study / Analytics)</span>
+          <div class="bl-bento-grid">
+            <div class="bl-bento-tile">
+              <span class="bl-bento-num">15.3K</span>
+              <span class="bl-bento-label">Organic Traffic</span>
+            </div>
+            <div class="bl-bento-tile is-dark">
+              <span class="bl-bento-num">3.8K</span>
+              <span class="bl-bento-label">Organic Keywords</span>
+            </div>
+            <div class="bl-bento-tile is-soft">
+              <span class="bl-bento-num">49</span>
+              <span class="bl-bento-label">AI Mentions</span>
+            </div>
+            <div class="bl-bento-tile">
+              <span class="bl-bento-num">+2,103</span>
+              <span class="bl-bento-label">Traffic Growth</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <span class="bl-caption">Review Monitoring Cards (Photo-Free)</span>
+          <div class="ds-grid-2" style="gap: 12px;">
+            <div class="bl-review-card">
+              <div class="ds-row" style="justify-content: space-between;">
+                <div class="ds-row" style="gap: 10px;">
+                  <span class="bl-avatar-initials">MW</span>
+                  <div>
+                    <div style="font-size: 13px; font-weight: 600;">Marry Wilson</div>
+                    <div style="font-size: 11px; color: var(--text-muted);">2026-04-12</div>
+                  </div>
+                </div>
+                <span class="bl-badge bl-badge-info">Google</span>
+              </div>
+              <div class="bl-stars">
+                <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                <span class="bl-verified-icon">&#10003;</span>
+              </div>
+              <p class="bl-body-sm">We were extremely satisfied with the professional and fast local visibility improvements.</p>
+            </div>
+            <div class="bl-review-card">
+              <div class="ds-row" style="justify-content: space-between;">
+                <div class="ds-row" style="gap: 10px;">
+                  <span class="bl-avatar-initials is-purple">BS</span>
+                  <div>
+                    <div style="font-size: 13px; font-weight: 600;">Bohdan S.</div>
+                    <div style="font-size: 11px; color: var(--bl-purple-600); font-weight: 600;">Team Lead</div>
+                  </div>
+                </div>
+                <span class="bl-badge bl-badge-neutral">13+ Yrs</span>
+              </div>
+              <p class="bl-body-sm">Directory card style for team members, account managers, and multi-location permissions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5-Number Metric Strip (AI Visibility Pattern) -->
+      <div>
+        <span class="bl-caption" style="display: block; margin-bottom: 12px;">Five Numbers Metric Strip (Click any card)</span>
+        <div class="bl-five-grid" id="demo-five-grid">
+          <div class="bl-num-card" data-five="0">
+            <span class="bl-num-badge">1</span>
+            <div>
+              <h4 class="bl-h3" style="font-size: 20px; font-weight: 500;">Sentiment</h4>
+            </div>
+          </div>
+
+          <div class="bl-num-card is-active" data-five="1">
+            <span class="bl-num-badge">2</span>
+            <div class="bl-num-widget">
+              <div class="score-ring" style="width: 72px; height: 72px; background: conic-gradient(#F59E0B 0% 20%, #EFF1F7 20% 100%);">
+                <div class="score-ring-inner" style="width: 54px; height: 54px; font-size: 15px;">
+                  <span>20%</span>
+                  <span style="font-size: 8px; color: var(--text-muted); font-weight: 600;">VISIBLE</span>
+                </div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 5px; font-size: 11px;">
+                <strong style="font-size: 12px;">AI Visibility Score</strong>
+                <span style="color: var(--text-secondary);">Mentioned or cited in <strong>4</strong> of <strong>20</strong> AI answers &middot; Oct 30</span>
+                <div class="ds-row" style="gap: 4px;">
+                  <span class="bl-badge bl-badge-success" style="font-size: 10px; padding: 2px 7px;">&#10003; 4 mentioned</span>
+                  <span class="bl-badge bl-badge-info" style="font-size: 10px; padding: 2px 7px;">4 cited</span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h4 class="bl-h3" style="font-size: 22px; font-weight: 500;">AI Visibility Score</h4>
+              <p class="bl-body-sm" style="margin-top: 6px;">The share of scanned AI answers that mention or cite your business, for example 7 of 20.</p>
+            </div>
+          </div>
+
+          <div class="bl-num-card" data-five="2">
+            <span class="bl-num-badge">3</span>
+            <div>
+              <h4 class="bl-h3" style="font-size: 20px; font-weight: 500;">Share of Voice</h4>
+            </div>
+          </div>
+
+          <div class="bl-num-card" data-five="3">
+            <span class="bl-num-badge">4</span>
+            <div>
+              <h4 class="bl-h3" style="font-size: 20px; font-weight: 500;">Cited as Source</h4>
+            </div>
+          </div>
+
+          <div class="bl-num-card" data-five="4">
+            <span class="bl-num-badge">5</span>
+            <div>
+              <h4 class="bl-h3" style="font-size: 20px; font-weight: 500;">Average Position</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- From First Scan to Next Step (4-Step Bottom-Pill Process) -->
+      <div>
+        <div class="ds-row" style="justify-content: space-between; margin-bottom: 16px;">
+          <div>
+            <h3 class="bl-h2" style="font-size: 28px;">From first scan to next step</h3>
+            <p class="bl-body-sm" style="margin-top: 4px;">Get started in four simple steps. Connect your business, review your local visibility, and turn insights into action.</p>
+          </div>
+          <button class="bl-btn bl-btn-accent bl-btn-sm">Get Started</button>
+        </div>
+        <div class="bl-process-grid" id="demo-process-grid">
+          <div class="bl-process-col is-active">
+            <div class="bl-process-box">
+              <h4 class="bl-h3" style="font-size: 20px; font-weight: 500;">Configure</h4>
+              <p style="font-size: 13px; margin: 0;">Choose your business and the queries you want to track.</p>
+            </div>
+            <span class="bl-process-pill">1</span>
+          </div>
+          <div class="bl-process-col">
+            <div class="bl-process-box">
+              <h4 class="bl-h3" style="font-size: 20px; font-weight: 500;">Scan</h4>
+              <p class="bl-body-sm">Scan the AI engines. Scans run on the server, so you can leave the page while one is going. Re-scan any time.</p>
+            </div>
+            <span class="bl-process-pill">2</span>
+          </div>
+          <div class="bl-process-col">
+            <div class="bl-process-box">
+              <h4 class="bl-h3" style="font-size: 20px; font-weight: 500;">Compare</h4>
+              <p class="bl-body-sm">Pick a scan date to see your results at that point in time and track how visibility changes.</p>
+            </div>
+            <span class="bl-process-pill">3</span>
+          </div>
+          <div class="bl-process-col">
+            <div class="bl-process-box">
+              <h4 class="bl-h3" style="font-size: 20px; font-weight: 500;">Act</h4>
+              <p class="bl-body-sm">Use Explain to see what would get your business into the answers.</p>
+            </div>
+            <span class="bl-process-pill">4</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stepped Process Cards + Pricing & Promo Banner -->
+      <div>
+        <span class="bl-caption" style="display: block; margin-bottom: 12px;">Stepped Process &amp; Glow Cards</span>
+        <div class="ds-grid-4">
+          <div class="bl-step-card is-active">
+            <span class="bl-step-pill is-dark">1</span>
+            <h4 class="bl-h4">Configure</h4>
+            <p style="font-size: 13px; margin: 0;">Choose your business and the local queries you want to track.</p>
+          </div>
+          <div class="bl-step-card has-glow">
+            <span class="bl-step-pill">2</span>
+            <h4 class="bl-h4">Scan</h4>
+            <p class="bl-body-sm">Scan Geo-Grids and AI answer engines asynchronously on the server.</p>
+          </div>
+          <div class="bl-step-card">
+            <span class="bl-step-pill">3</span>
+            <h4 class="bl-h4">Compare</h4>
+            <p class="bl-body-sm">Pick any scan date to compare Before vs After rank changes.</p>
+          </div>
+          <div class="bl-step-card">
+            <span class="bl-step-pill">4</span>
+            <h4 class="bl-h4">Act</h4>
+            <p class="bl-body-sm">Turn visibility gaps into clear GBP, schema, and review actions.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- GPS-Based Local Activity Convergence Block (from Business Scan) -->
+      <div>
+        <span class="bl-caption" style="display: block; margin-bottom: 12px;">GPS-Based Local Activity &amp; Top-3 Convergence Block</span>
+        <div class="bl-convergence-card">
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div class="bl-eyebrow">
+              GPS-BASED LOCAL ACTIVITY <span class="bl-seo-pill">TOP 3</span>
+            </div>
+            <h3 class="bl-h2" style="font-size: 26px; font-weight: 400;">
+              From every neighborhood <br /><strong>straight to <span class="bl-text-accent">your business</span></strong>
+            </h3>
+            <p class="bl-body-sm" style="max-width: 440px;">
+              Flat borderless 10px card with bottom lavender glow (<code>.bl-convergence-card</code>) showing multi-point city routes pushing the business into Top 3.
+            </p>
+            <div class="ds-row" style="gap: 8px;">
+              <span class="bl-badge bl-badge-tint">8+ City Zones</span>
+              <span class="bl-badge bl-badge-success"><span class="bl-dot bl-dot-success"></span>Top 3 Maps Push</span>
+              <span class="bl-badge bl-badge-info">Avg Rank #16.8 &rarr; #1.2</span>
+            </div>
+          </div>
+          <div style="border-radius: var(--radius-block); background: var(--bl-gray-50); padding: 12px;">
+            <svg viewBox="0 0 360 220" width="100%" height="190" role="img" aria-label="Multi-point city routes converging to #1">
+              <circle cx="180" cy="110" r="88" fill="none" stroke="rgba(185,131,255,0.22)" stroke-dasharray="4 4" />
+              <circle cx="180" cy="110" r="52" fill="none" stroke="rgba(46,136,244,0.22)" stroke-dasharray="4 4" />
+              <line x1="54" y1="36" x2="180" y2="110" stroke="#B983FF" stroke-width="2" stroke-dasharray="5 4" />
+              <line x1="285" y1="34" x2="180" y2="110" stroke="#2E88F4" stroke-width="2" stroke-dasharray="5 4" />
+              <line x1="324" y1="108" x2="180" y2="110" stroke="#B983FF" stroke-width="2" stroke-dasharray="5 4" />
+              <line x1="294" y1="184" x2="180" y2="110" stroke="#2E88F4" stroke-width="2" stroke-dasharray="5 4" />
+              <line x1="64" y1="182" x2="180" y2="110" stroke="#B983FF" stroke-width="2" stroke-dasharray="5 4" />
+              <line x1="34" y1="110" x2="180" y2="110" stroke="#2E88F4" stroke-width="2" stroke-dasharray="5 4" />
+              <circle cx="54" cy="36" r="6" fill="#B983FF" /><circle cx="285" cy="34" r="6" fill="#2E88F4" />
+              <circle cx="324" cy="108" r="6" fill="#B983FF" /><circle cx="294" cy="184" r="6" fill="#2E88F4" />
+              <circle cx="64" cy="182" r="6" fill="#B983FF" /><circle cx="34" cy="110" r="6" fill="#2E88F4" />
+              <circle cx="180" cy="110" r="22" fill="#111628" />
+              <circle cx="180" cy="110" r="16" fill="#B983FF" />
+              <text x="180" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">#1</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty State & Health Check Matrix Dots (from Projects) -->
+      <div class="ds-grid-2">
+        <div class="bl-empty-state" style="padding: 32px 20px;">
+          <div class="bl-empty-icon">&#10022;</div>
+          <h4 class="bl-h4">Empty State Block (Borderless 10px)</h4>
+          <p class="bl-body-sm" style="max-width: 340px;">Used across Projects (GSC, Grid Maps, AI Visibility, Google Ads) when an integration or SEO project is not linked yet.</p>
+          <button class="bl-btn bl-btn-primary bl-btn-sm">Open SEO &rarr;</button>
+        </div>
+        <div class="bl-card" style="display: flex; flex-direction: column; justify-content: center; gap: 16px;">
+          <span class="bl-caption">Health Check Matrix Indicators</span>
+          <div class="ds-row" style="gap: 20px;">
+            <span class="ds-row" style="gap: 8px;"><span class="bl-check-dot is-full"></span><span class="bl-body-sm">Passed / Complete</span></span>
+            <span class="ds-row" style="gap: 8px;"><span class="bl-check-dot is-half"></span><span class="bl-body-sm">Partial / Needs Refresh</span></span>
+            <span class="ds-row" style="gap: 8px;"><span class="bl-check-dot is-empty"></span><span class="bl-body-sm">Missing / Action Needed</span></span>
+          </div>
+          <p class="bl-body-sm">Flat borderless 10px cards (<code>border: none</code>, <code>box-shadow: none</code>, <code>--radius-block: 10px</code>) keep multi-location tables and health matrices crisp without visual noise.</p>
+        </div>
+      </div>
+
+      <!-- Pricing Cards + Promo Banner -->
+      <div class="ds-grid-3">
+        <div class="bl-pricing-card">
+          <span class="bl-caption">For Exploring</span>
+          <h3 class="bl-h3">Free</h3>
+          <div style="font-size: 28px; font-weight: 700;">$0 <span class="bl-body-sm">/ month</span></div>
+          <ul class="bl-check-list">
+            <li>Instant Local Visibility Audit</li>
+            <li>Google Business Profile health score</li>
+            <li>Snapshot of top 3 local keywords</li>
+          </ul>
+          <button class="bl-btn bl-btn-outline bl-btn-block" style="margin-top: auto;">Get Ranked Free</button>
+        </div>
+        <div class="bl-pricing-card">
+          <span class="bl-caption">For Getting Started</span>
+          <h3 class="bl-h3">Light</h3>
+          <div style="font-size: 28px; font-weight: 700;">$32 <span class="bl-body-sm">/ month</span></div>
+          <ul class="bl-check-list">
+            <li>Basic local visibility overview</li>
+            <li>Business profile monitoring</li>
+            <li>25 tracked local keywords</li>
+          </ul>
+          <button class="bl-btn bl-btn-accent bl-btn-block" style="margin-top: auto;">Choose Plan</button>
+        </div>
+        <div class="bl-pricing-card is-featured">
+          <div class="ds-row" style="justify-content: space-between;">
+            <span class="bl-caption" style="color: var(--bl-ink-900);">For Growing Businesses</span>
+            <span class="bl-badge bl-badge-dark">POPULAR</span>
+          </div>
+          <h3 class="bl-h3">Pro</h3>
+          <div style="font-size: 28px; font-weight: 700;">$240 <span style="font-size: 14px; font-weight: 400;">/ month</span></div>
+          <ul class="bl-check-list">
+            <li>Unlimited local rank tracking</li>
+            <li>AI visibility insights (4 engines)</li>
+            <li>Reputation Shield &amp; multi-location</li>
+          </ul>
+          <button class="bl-btn bl-btn-primary bl-btn-block" style="margin-top: auto;">Choose Plan</button>
+        </div>
+      </div>
+
+      <div class="bl-promo-banner">
+        <div>
+          <h3 class="bl-h3">AI visibility insights are included in Pro</h3>
+          <p style="font-size: 14px; margin: 6px 0 0; max-width: 520px;">Pro adds AI visibility insights to advanced local rank tracking, Google Business Profile management, review monitoring, and multi-location support.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 10px;">
+          <div style="font-size: 28px; font-weight: 700;">$240 <span style="font-size: 14px; font-weight: 400;">/ month</span></div>
+          <div class="ds-row">
+            <button class="bl-btn bl-btn-primary bl-btn-sm">Choose Pro</button>
+            <button class="bl-btn bl-btn-outline-dark bl-btn-sm" style="color: var(--bl-ink-900); border-color: rgba(17,22,40,0.3);">All Plans</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. FUTURE PLATFORM WORKSPACE PREVIEW -->
+    <section id="platform">
+      <div class="ds-section-head">
+        <span class="bl-step-index">05 &rarr; PLATFORM APPLICATION</span>
+        <h2 class="bl-h2">Future Platform <span class="bl-text-accent">Workspace Preview</span></h2>
+        <p class="bl-body-sm">Applying the BridgeLocal design system to the core SaaS dashboard: Google Business Profiles, Geo-Grid Rank Tracking, and AI Visibility.</p>
+      </div>
+
+      <div class="app-frame">
+        <aside class="app-sidebar">
+          <img src="../../logo.svg" alt="BridgeLocal" height="18" style="align-self: flex-start;" />
+          <nav class="app-nav">
+            <a href="#platform" class="app-nav-item is-active">
+              <span>AI Visibility</span>
+              <span class="bl-badge bl-badge-accent">PRO</span>
+            </a>
+            <a href="#platform" class="app-nav-item"><span>Google Business Profile</span></a>
+            <a href="#platform" class="app-nav-item"><span>Local Rank Tracking</span></a>
+            <a href="#platform" class="app-nav-item">
+              <span>Reputation Shield</span>
+              <span class="bl-badge bl-badge-danger">2</span>
+            </a>
+            <a href="#platform" class="app-nav-item"><span>Reports &amp; Insights</span></a>
+          </nav>
+
+          <div class="bl-card-dark" style="margin-top: auto; padding: 16px; border-radius: var(--radius-lg);">
+            <div class="bl-caption" style="color: var(--bl-purple-300);">Active Plan</div>
+            <div style="font-weight: 700; margin: 4px 0 8px;">BridgeLocal Pro</div>
+            <div style="font-size: 12px; color: var(--text-on-dark-muted); margin-bottom: 12px;">12 / Unlimited keywords</div>
+            <button class="bl-btn bl-btn-accent bl-btn-sm bl-btn-block">Run New Scan</button>
+          </div>
+        </aside>
+
+        <div class="app-main">
+          <div class="app-topbar">
+            <div>
+              <h3 class="bl-h3">AI Visibility &amp; Local Rank Overview</h3>
+              <p class="bl-body-sm">Aquatech Waterproofing &bull; Last scanned 14 mins ago</p>
+            </div>
+            <div class="ds-row">
+              <span class="bl-badge bl-badge-success"><span class="bl-dot bl-dot-success"></span>4 Engines Active</span>
+              <button class="bl-btn bl-btn-blue bl-btn-sm">Run New Scan</button>
+              <button class="bl-btn bl-btn-primary bl-btn-sm">Export PDF</button>
+            </div>
+          </div>
+
+          <!-- KPI Row -->
+          <div class="ds-grid-3">
+            <div class="bl-kpi-card" style="flex-direction: row; align-items: center; gap: 16px;">
+              <div class="score-ring">
+                <div class="score-ring-inner">72%</div>
+              </div>
+              <div>
+                <div class="bl-kpi-label">AI Visibility Score</div>
+                <div style="font-size: 13px; color: var(--bl-green-600); font-weight: 600; margin-top: 4px;">+14% vs last month</div>
+              </div>
+            </div>
+            <div class="bl-kpi-card">
+              <div class="bl-kpi-label">Avg. Geo-Grid Rank</div>
+              <div class="ds-row" style="align-items: baseline;">
+                <span class="bl-kpi-value">1.23</span>
+                <span class="bl-badge bl-badge-success">was 16.83</span>
+              </div>
+              <div class="bl-rank-legend" style="margin-top: 4px;">
+                <span class="bl-rank-legend-item"><span class="bl-dot bl-dot-success"></span>High 84%</span>
+                <span class="bl-rank-legend-item"><span class="bl-dot bl-dot-warning"></span>Med 12%</span>
+                <span class="bl-rank-legend-item"><span class="bl-dot bl-dot-danger"></span>Low 4%</span>
+              </div>
+            </div>
+            <div class="bl-kpi-card">
+              <div class="bl-kpi-label">Local Geo-Grid (5&times;5)</div>
+              <div class="bl-geogrid" style="margin-top: 4px;" aria-label="Sample 5x5 Geo-Grid">
+                <span class="bl-pin bl-pin-top">1</span><span class="bl-pin bl-pin-top">2</span><span class="bl-pin bl-pin-top">1</span><span class="bl-pin bl-pin-mid">4</span><span class="bl-pin bl-pin-mid">6</span>
+                <span class="bl-pin bl-pin-top">1</span><span class="bl-pin bl-pin-top">1</span><span class="bl-pin bl-pin-top">2</span><span class="bl-pin bl-pin-top">3</span><span class="bl-pin bl-pin-mid">5</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Brand Blue Visibility Trend Chart (from Platform Dashboard) -->
+          <div class="bl-card" style="padding: 18px 20px;">
+            <div class="ds-row" style="justify-content: space-between; margin-bottom: 12px;">
+              <div>
+                <div class="bl-kpi-label">Local Impressions Trend</div>
+                <div style="font-size: 13px; color: var(--text-secondary);">Last 30 days &bull; Brand Blue (#2E88F4) primary data series</div>
+              </div>
+              <span class="bl-badge bl-badge-info">+24.6% MoM</span>
+            </div>
+            <svg viewBox="0 0 600 96" width="100%" height="96" preserveAspectRatio="none" aria-label="Visibility Trend Area Chart">
+              <defs>
+                <linearGradient id="blBlueArea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#2E88F4" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="#2E88F4" stop-opacity="0.0" />
+                </linearGradient>
+              </defs>
+              <path d="M0,78 L75,66 L150,70 L225,52 L300,56 L375,38 L450,42 L525,22 L600,14 L600,96 L0,96 Z" fill="url(#blBlueArea)" />
+              <path d="M0,78 L75,66 L150,70 L225,52 L300,56 L375,38 L450,42 L525,22 L600,14" fill="none" stroke="#2E88F4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+
+          <!-- Platform Table -->
+          <div class="bl-table-wrap">
+            <table class="bl-table">
+              <thead>
+                <tr>
+                  <th>Tracked Local Query</th>
+                  <th>Share of Voice</th>
+                  <th>Position</th>
+                  <th>Change</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="bl-table-group">
+                  <td colspan="5">01 &mdash; AI Visibility &amp; Local Search</td>
+                </tr>
+                <tr>
+                  <td><strong>basement waterproofing toronto</strong></td>
+                  <td style="width: 180px;">
+                    <div class="bl-progress"><div class="bl-progress-bar" style="width: 78%;"></div></div>
+                  </td>
+                  <td><span class="bl-rank-pill">1</span></td>
+                  <td><span class="bl-delta-up">+7 &uarr;</span></td>
+                  <td><span class="bl-badge bl-badge-success">Top 3</span></td>
+                </tr>
+                <tr>
+                  <td><strong>foundation crack repair near me</strong></td>
+                  <td>
+                    <div class="bl-progress"><div class="bl-progress-bar is-blue" style="width: 54%;"></div></div>
+                  </td>
+                  <td><span class="bl-rank-pill">2</span></td>
+                  <td><span class="bl-delta-up">+3 &uarr;</span></td>
+                  <td><span class="bl-badge bl-badge-warning">Improving</span></td>
+                </tr>
+                <tr>
+                  <td><strong>sump pump installation calgary</strong></td>
+                  <td>
+                    <div class="bl-progress"><div class="bl-progress-bar" style="width: 28%;"></div></div>
+                  </td>
+                  <td><span class="bl-rank-pill" style="background: var(--bl-gray-400);">8</span></td>
+                  <td style="font-size: 12px; color: var(--text-muted);">&mdash;</td>
+                  <td><span class="bl-badge bl-badge-danger">Needs Action</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. DARK CTA BANNER -->
+    <section class="bl-card bl-card-dark" style="text-align: center; padding: 48px 24px;">
+      <h2 class="bl-h2" style="color: var(--bl-white);">Ready to transform your digital presence?</h2>
+      <p class="bl-body" style="color: var(--text-on-dark-muted); max-width: 520px; margin: 12px auto 24px;">
+        Start with a free local visibility audit and bring Google Business Profiles, rankings, reviews, and AI visibility into one platform.
+      </p>
+      <div class="ds-row" style="justify-content: center;">
+        <button class="bl-btn bl-btn-accent bl-btn-lg">Get Ranked Free</button>
+        <button class="bl-btn bl-btn-outline-dark bl-btn-lg">Explore Docs</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="ds-footer">
+    <img src="../../logo.svg" alt="BridgeLocal" height="20" style="margin-bottom: 12px;" />
+    <p class="bl-body-sm" style="color: var(--text-primary); opacity: 0.75;">
+      BridgeLocal Platform Design System &bull; Photo-free UI Foundation
+    </p>
+  </footer>
+
+  <script>
+    // Segmented Toggle interaction
+    document.querySelectorAll('#billing-toggle .bl-segmented-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#billing-toggle .bl-segmented-btn').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+      });
+    });
+
+    // Filter Chips interaction
+    document.querySelectorAll('#demo-chips .bl-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('#demo-chips .bl-chip').forEach(c => c.classList.remove('is-active'));
+        chip.classList.add('is-active');
+      });
+    });
+
+    // Accordion interaction
+    document.querySelectorAll('#demo-accordion .bl-accordion-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.bl-accordion-item');
+        const wasOpen = item.classList.contains('is-open');
+        document.querySelectorAll('#demo-accordion .bl-accordion-item').forEach(i => i.classList.remove('is-open'));
+        if (!wasOpen) item.classList.add('is-open');
+      });
+    });
+
+    // Five-Number Metric Strip interaction (smooth CSS flex transition)
+    document.querySelectorAll('#demo-five-grid .bl-num-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('#demo-five-grid .bl-num-card').forEach(c => c.classList.remove('is-active'));
+        card.classList.add('is-active');
+      });
+    });
+
+    // 4-Step Bottom-Pill Process interaction
+    document.querySelectorAll('#demo-process-grid .bl-process-col').forEach(col => {
+      col.addEventListener('click', () => {
+        document.querySelectorAll('#demo-process-grid .bl-process-col').forEach(c => c.classList.remove('is-active'));
+        col.classList.add('is-active');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+/* ==========================================================================
+   BridgeLocal Design System — Design Tokens
+   AI-Powered Local SEO & Visibility Platform
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. COLOR PRIMITIVES
+     ------------------------------------------------------------------------ */
+
+  /* Brand Lavender (Primary Accent) */
+  --bl-purple-50:  #FAF5FF;
+  --bl-purple-100: #F3E8FF;
+  --bl-purple-200: #E6D0FF;
+  --bl-purple-300: #D2ADFF;
+  --bl-purple-400: #B983FF; /* Signature BridgeLocal Lavender */
+  --bl-purple-500: #A25EFF;
+  --bl-purple-600: #8B3DFF;
+  --bl-purple-700: #7224E8;
+  --bl-purple-800: #5B1DBB;
+  --bl-purple-900: #3E1482;
+
+  /* Brand Blue (Secondary / Icon Accent) */
+  --bl-blue-50:  #EFF7FF;
+  --bl-blue-100: #D8EBFF;
+  --bl-blue-200: #B8DBFF;
+  --bl-blue-300: #85C1FF;
+  --bl-blue-400: #52A2FA;
+  --bl-blue-500: #2E88F4; /* Signature BridgeLocal Icon Blue */
+  --bl-blue-600: #1D6FD8;
+  --bl-blue-700: #1757B0;
+
+  /* Neutrals & Ink */
+  --bl-white:      #FFFFFF;
+  --bl-gray-25:    #FCFDFF;
+  --bl-gray-50:    #F7F8FC; /* Page Canvas */
+  --bl-gray-100:   #EFF1F7; /* Subtle Surface / Hover */
+  --bl-gray-200:   #E4E7F0; /* Default Border */
+  --bl-gray-300:   #CFD4E2; /* Strong Border */
+  --bl-gray-400:   #9BA3B8; /* Muted / Placeholder */
+  --bl-gray-500:   #6E768E; /* Secondary Text */
+  --bl-gray-600:   #4B5268; /* Body Text */
+  --bl-gray-700:   #32384D;
+  --bl-gray-800:   #1E2336;
+  --bl-ink-900:    #111628; /* Primary Ink & Dark Surface */
+  --bl-ink-950:    #0A0D18; /* Deepest Dark Surface */
+
+  /* Semantic & Data Visualization (Geo-Grid / AI Visibility / Alerts) */
+  --bl-green-50:   #ECFDF3;
+  --bl-green-100:  #D1FADF;
+  --bl-green-500:  #22C55E; /* Top 3 Rank / Positive */
+  --bl-green-600:  #16A34A;
+  --bl-green-700:  #15803D;
+
+  --bl-amber-50:   #FFFBEB;
+  --bl-amber-100:  #FEF3C7;
+  --bl-amber-500:  #F59E0B; /* Rank 4–10 / Warning */
+  --bl-amber-600:  #D97706;
+  --bl-star:       #F5C518; /* Review Star Gold */
+
+  --bl-red-50:     #FEF2F2;
+  --bl-red-100:    #FEE2E2;
+  --bl-red-500:    #EF4444; /* Rank 11+ / Critical / Negative */
+  --bl-red-600:    #DC2626;
+
+  /* Geo-Grid Rank Tiers (High / Med / Low / Out) */
+  --bl-rank-high:  var(--bl-green-500);
+  --bl-rank-med:   var(--bl-amber-500);
+  --bl-rank-low:   var(--bl-red-500);
+  --bl-rank-out:   var(--bl-gray-400);
+
+  /* Stacked Feature Deck Progression (5-step surface ladder) */
+  --bl-deck-1:     #111628;
+  --bl-deck-2:     #B983FF;
+  --bl-deck-3:     #DFC7FF;
+  --bl-deck-4:     #F2E8FF;
+  --bl-deck-5:     #FFFFFF;
+
+  /* ------------------------------------------------------------------------
+     2. SEMANTIC COLOR ALIASES
+     ------------------------------------------------------------------------ */
+
+  /* Surfaces */
+  --bg-canvas:          var(--bl-gray-50);
+  --bg-surface:         var(--bl-white);
+  --bg-surface-subtle:  var(--bl-gray-100);
+  --bg-surface-tint:    var(--bl-purple-50);
+  --bg-surface-accent:  var(--bl-purple-400);
+  --bg-surface-dark:    var(--bl-ink-900);
+
+  /* Text */
+  --text-primary:       var(--bl-ink-900);
+  --text-secondary:     var(--bl-gray-500);
+  --text-body:          var(--bl-gray-600);
+  --text-muted:         var(--bl-gray-400);
+  --text-accent:        var(--bl-purple-400);
+  --text-accent-strong: var(--bl-purple-600);
+  --text-on-dark:       var(--bl-white);
+  --text-on-dark-muted: #A6AEC4;
+  --text-on-accent:     var(--bl-white);
+
+  /* Borders */
+  --border-subtle:      #EEF0F6;
+  --border-default:     var(--bl-gray-200);
+  --border-strong:      var(--bl-gray-300);
+  --border-accent:      var(--bl-purple-300);
+  --border-dark:        rgba(255, 255, 255, 0.12);
+
+  /* Gradients */
+  --gradient-hero:      linear-gradient(180deg, #CFE6FF 0%, #E7F2FF 42%, #F7F8FC 100%);
+  --gradient-app-sky:   linear-gradient(180deg, #CFE6FF 0%, #E7F2FF 190px, #F7F8FC 420px);
+  --gradient-footer:    linear-gradient(135deg, #DFC6FF 0%, #D9E2FF 50%, #CFA8FF 100%);
+  --gradient-accent:    linear-gradient(135deg, #C699FF 0%, #A96BFF 100%);
+  --gradient-dark:      linear-gradient(180deg, #151A2E 0%, #0D1120 100%);
+  --gradient-card-glow: radial-gradient(circle at 50% 110%, rgba(185, 131, 255, 0.28) 0%, rgba(216, 235, 255, 0.22) 45%, rgba(255, 255, 255, 0) 75%);
+  --gradient-chart:     linear-gradient(180deg, rgba(46, 136, 244, 0.22) 0%, rgba(46, 136, 244, 0.0) 100%);
+
+  /* ------------------------------------------------------------------------
+     3. TYPOGRAPHY
+     ------------------------------------------------------------------------ */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Font Sizes */
+  --text-xs:      0.75rem;   /* 12px */
+  --text-sm:      0.875rem;  /* 14px */
+  --text-base:    1rem;      /* 16px */
+  --text-lg:      1.125rem;  /* 18px */
+  --text-xl:      1.25rem;   /* 20px */
+  --text-2xl:     1.5rem;    /* 24px */
+  --text-3xl:     2rem;      /* 32px */
+  --text-4xl:     2.75rem;   /* 44px */
+  --text-5xl:     3.5rem;    /* 56px */
+
+  /* Line Heights */
+  --leading-none:    1;
+  --leading-tight:   1.12;
+  --leading-snug:    1.25;
+  --leading-normal:  1.5;
+  --leading-relaxed: 1.65;
+
+  /* Letter Spacing */
+  --tracking-tighter: -0.03em;
+  --tracking-tight:   -0.02em;
+  --tracking-normal:   0;
+  --tracking-wide:     0.04em;
+  --tracking-wider:    0.08em;
+
+  /* Font Weights */
+  --font-regular:  400;
+  --font-medium:   500;
+  --font-semibold: 600;
+  --font-bold:     700;
+
+  /* ------------------------------------------------------------------------
+     4. SPACING SCALE (4px base grid)
+     ------------------------------------------------------------------------ */
+  --space-1:  0.25rem;  /* 4px */
+  --space-2:  0.5rem;   /* 8px */
+  --space-3:  0.75rem;  /* 12px */
+  --space-4:  1rem;     /* 16px */
+  --space-5:  1.25rem;  /* 20px */
+  --space-6:  1.5rem;   /* 24px */
+  --space-8:  2rem;     /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+
+  /* ------------------------------------------------------------------------
+     5. BORDER RADIUS
+     ------------------------------------------------------------------------ */
+  --radius-xs:    6px;
+  --radius-sm:    8px;
+  --radius-block: 10px; /* Standard Card / Block Radius */
+  --radius-md:    10px;
+  --radius-lg:    10px;
+  --radius-xl:    10px;
+  --radius-2xl:   10px;
+  --radius-pill:  9999px;
+
+  /* ------------------------------------------------------------------------
+     6. ELEVATION & SHADOWS (Flat Cards & Blocks — Zero Shadows)
+     ------------------------------------------------------------------------ */
+  --shadow-block:  none;
+  --shadow-xs:     none;
+  --shadow-sm:     none;
+  --shadow-md:     none;
+  --shadow-pill:   none;
+  --shadow-accent: none;
+  --shadow-lg:     0 12px 32px rgba(17, 22, 40, 0.12); /* Floating overlays/toasts only */
+
+  /* Focus Ring */
+  --ring-accent:  0 0 0 3px rgba(185, 131, 255, 0.35);
+  --ring-dark:    0 0 0 3px rgba(17, 22, 40, 0.18);
+
+  /* ------------------------------------------------------------------------
+     7. MOTION & LAYOUT
+     ------------------------------------------------------------------------ */
+  --ease-out:     cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-slow: 360ms;
+
+  --sidebar-width: 260px;
+  --topbar-height: 68px;
+  --container-max: 1200px;
+}

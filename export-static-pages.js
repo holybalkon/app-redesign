@@ -41,8 +41,8 @@ const PAGES = [
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
-const tokensCss = fs.readFileSync(path.join(WORKSPACE, 'design-system', 'tokens.css'), 'utf8');
-const componentsCss = fs.readFileSync(path.join(WORKSPACE, 'design-system', 'components.css'), 'utf8');
+const tokensCss = fs.readFileSync(path.join(ROOT, 'design-system', 'tokens.css'), 'utf8');
+const componentsCss = fs.readFileSync(path.join(ROOT, 'design-system', 'components.css'), 'utf8');
 const stylesCss = fs.readFileSync(path.join(ROOT, 'styles.css'), 'utf8');
 const combinedCss = `/* Design System Tokens */\n${tokensCss}\n\n/* Design System Components */\n${componentsCss}\n\n/* BridgeLocal Redesign Styles */\n${stylesCss}`;
 
@@ -83,8 +83,8 @@ for (const [slug, label] of targetPages) {
   }
 
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>BridgeLocal — ${label}</title>`);
-  html = html.replace(/<link[^>]+href=["'](?:\.\.\/design-system\/(?:tokens|components)\.css|styles\.css)(?:\?[^"']*)?["'][^>]*>/gi, '');
-  html = html.replace(/href=["']\.\.\/design-system\/index\.html["']/gi, 'href="../../design-system/index.html"');
+  html = html.replace(/<link[^>]+href=["'](?:design-system\/(?:tokens|components)\.css|styles\.css)(?:\?[^"']*)?["'][^>]*>/gi, '');
+  html = html.replace(/href=["']design-system\/index\.html["']/gi, 'href="../design-system/index.html"');
   html = html.replace(/<\/head>/i, `<style>\n${combinedCss}\n</style>\n</head>`);
   html = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
 
