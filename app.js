@@ -158,6 +158,20 @@
     return bd;
   };
 
+  window.blBreadcrumbs = function (items) {
+    return `<nav class="bl-breadcrumbs" aria-label="Breadcrumb">${items.map((it, idx) => {
+      const isLast = idx === items.length - 1;
+      const sep = idx > 0 ? '<span class="bl-crumb-sep" aria-hidden="true">&rsaquo;</span>' : '';
+      if (isLast) return `${sep}<span class="bl-crumb-cur" aria-current="page">${it.label}</span>`;
+      const attrs = [
+        it.id ? `id="${it.id}"` : '',
+        it.nav ? `data-nav="${it.nav}"` : '',
+        it.attrs || ''
+      ].filter(Boolean).join(' ');
+      return `${sep}<button type="button" class="bl-crumb-btn" ${attrs}>${it.label}</button>`;
+    }).join('')}</nav>`;
+  };
+
   function getSelectedBiz() {
     const found = state.businesses.find(b => b.id === state.selectedBizId) || state.businesses[0];
     if (!found.profile) {
@@ -766,7 +780,10 @@
     if (openProjsBtn) openProjsBtn.addEventListener('click', () => window.BL_NAVIGATE('projects'));
 
     const openTasksBtn = document.getElementById('cmd-open-tasks');
-    if (openTasksBtn) openTasksBtn.addEventListener('click', () => showToast('Opening SEO Team Task Tracker (42 active tasks)'));
+    if (openTasksBtn) openTasksBtn.addEventListener('click', () => {
+      state.prevViewBeforeTracker = state.view;
+      window.BL_NAVIGATE('task-tracker');
+    });
 
     root.querySelectorAll('[data-triage-cat]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -840,9 +857,14 @@
       { id: 'wordpress', label: tr.tabs.wordpress }
     ];
 
+    const activeTabObj = tabs.find(tb => tb.id === state.activeTab) || tabs[0];
     root.innerHTML = `
       <div>
-        <button class="back-link" id="btn-back-dash">&lsaquo; ${tr.back}</button>
+        ${window.blBreadcrumbs([
+          { label: isUa ? 'Дашборд' : 'Dashboard', id: 'btn-back-dash', nav: 'dashboard' },
+          { label: biz.name, id: 'btn-biz-root' },
+          { label: activeTabObj.label }
+        ])}
       </div>
 
       <!-- Business Header Card + 8 Horizontal Tabs (Exact Prod Structure) -->
@@ -2440,7 +2462,20 @@
       }
     };
 
+    if (state.view !== 'task-tracker') {
+      document.body.classList.remove('is-task-tracker');
+    }
+
     const routeMap = {
+      'task-tracker': () => {
+        document.body.classList.add('is-task-tracker');
+        window.BL_TASK_TRACKER.render(root, {
+          onExit: () => {
+            document.body.classList.remove('is-task-tracker');
+            window.BL_NAVIGATE(state.prevViewBeforeTracker || 'dashboard');
+          }
+        });
+      },
       dashboard: () => renderDashboard(),
       business: () => renderBusiness(),
       projects: () => window.BL_PROJECTS.renderList(root, pageCtx),
@@ -2533,7 +2568,15 @@
     document.getElementById('btn-theme').innerHTML = window.blIcon(state.theme === 'dark' ? 'sun' : 'moon', 15);
   });
 
-  document.getElementById('btn-task-tracker').addEventListener('click', () => showToast('Task Tracker'));
+  document.getElementById('btn-task-tracker').addEventListener('click', () => {
+    if (state.view === 'task-tracker') {
+      document.body.classList.remove('is-task-tracker');
+      window.BL_NAVIGATE(state.prevViewBeforeTracker || 'dashboard');
+    } else {
+      state.prevViewBeforeTracker = state.view;
+      window.BL_NAVIGATE('task-tracker');
+    }
+  });
   document.getElementById('btn-balance').addEventListener('click', () => showToast(`Balance: $${state.balance.toFixed(2)}`));
 
   const topbarWsDd = document.getElementById('topbar-ws-dd');
@@ -2627,6 +2670,7 @@
       sel.parentNode.insertBefore(dd, sel.nextSibling);
     });
   }
+  window.BL_UPGRADE_SELECTS = upgradeSelects;
 
   // Global outside-click handler for custom dropdowns & ⋯ overflow menus
   document.addEventListener('click', e => {
@@ -2687,7 +2731,22 @@
   }
 
   function syncUrl(replace, extra) {
-    if (!history.pushState || window.location.protocol === 'file:') return;
+    try {
+      localStorage.setItem('bl_redesign_nav_state', JSON.stringify({
+        view: state.view,
+        bizId: state.selectedBizId,
+        tab: state.activeTab
+      }));
+    } catch (e) {}
+
+    if (!history.pushState || window.location.protocol === 'file:') {
+      try {
+        if (window.location.hash !== '#' + state.view) {
+          history.replaceState ? history.replaceState(null, '', '#' + state.view) : (window.location.hash = state.view);
+        }
+      } catch (e) {}
+      return;
+    }
     const params = new URLSearchParams();
     params.set('page', state.view);
     if (state.view === 'business') {
@@ -2726,7 +2785,23 @@
         };
       }
       syncSidebarHighlight(state.view);
+      return;
     }
+
+    try {
+      const savedRaw = localStorage.getItem('bl_redesign_nav_state');
+      const saved = savedRaw ? JSON.parse(savedRaw) : null;
+      const hashView = window.location.hash ? window.location.hash.slice(1) : '';
+      const targetView = (saved && saved.view) || hashView;
+      if (targetView) {
+        state.view = targetView;
+        if (saved && saved.bizId && state.businesses.some(b => b.id === saved.bizId)) {
+          state.selectedBizId = saved.bizId;
+        }
+        if (saved && saved.tab) state.activeTab = saved.tab;
+        syncSidebarHighlight(state.view);
+      }
+    } catch (e) {}
   }
 
   applyUrlState();

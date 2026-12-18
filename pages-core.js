@@ -108,7 +108,7 @@ window.BL_PAGES_CORE = (function () {
     function renderSubPanel(c) {
       if (cState.cpTab === 'Photos from client') {
         if (c.photosCount === 0 || (c.id === 'certified' && pendingPhotos.length === 0)) {
-          return `<div style="padding: 24px 0; text-align: center;"><div data-lottie="Toppy-waiting" style="width: 88px; height: 88px; margin: 0 auto 6px;"></div><div class="bl-body-sm">No pending photos in queue.</div></div>`;
+          return `<div style="padding: 24px 0; text-align: center;"><div data-lottie="14-Toppy-empty-state" style="width: 92px; height: 92px; margin: 0 auto 6px;"></div><div class="bl-body-sm">No pending photos in queue.</div></div>`;
         }
         return `
           <div class="grid-4" style="gap: 12px;">
@@ -567,9 +567,14 @@ window.BL_PAGES_CORE = (function () {
     if (!cState.toppyLottie) cState.toppyLottie = 'Toppy-hello';
     const lottieStates = [
       ['Toppy-hello', 'Hello'],
-      ['Toppy-waiting', 'Waiting'],
-      ['Toppy-thinking', 'Thinking'],
-      ['Toppy-thinking-cloud', 'Thinking Cloud']
+      ['01-Toppy-typing', 'Typing'],
+      ['02-Toppy-listening', 'Listening'],
+      ['03-Toppy-searching', 'Searching'],
+      ['05-Toppy-got-it', 'Got it'],
+      ['06-Toppy-confused', 'Confused'],
+      ['07-Toppy-success', 'Success'],
+      ['04-Toppy-sleeping', 'Sleeping'],
+      ['08-Toppy-goodbye', 'Goodbye']
     ];
     const toppyLottieBox = `<div data-lottie="${cState.toppyLottie}" style="width: 112px; height: 112px; margin: 0 auto;"></div>`;
     const prompts = [
@@ -621,7 +626,7 @@ window.BL_PAGES_CORE = (function () {
           ` : `
             <div class="chat-messages">
               ${cState.chatMessages.map(m => `<div class="chat-bubble is-${m.role}">${m.text}</div>`).join('')}
-              ${cState.chatThinking ? `<div class="chat-bubble is-ai" style="display: inline-flex; align-items: center; gap: 10px;"><div data-lottie="Toppy-thinking" style="width: 44px; height: 44px; flex-shrink: 0;"></div><span>Toppy is thinking...</span></div>` : ''}
+              ${cState.chatThinking ? `<div class="chat-bubble is-ai" style="display: inline-flex; align-items: center; gap: 10px;"><div data-lottie="01-Toppy-typing" style="width: 44px; height: 44px; flex-shrink: 0;"></div><span>Toppy is typing...</span></div>` : ''}
             </div>
           `}
 
@@ -1120,7 +1125,7 @@ window.BL_PAGES_CORE = (function () {
 
       ${visibleGroups.length === 0 ? `
         <div class="bl-card bl-empty-state" style="padding: 36px 20px;">
-          <div data-lottie="Toppy-waiting" style="width: 84px; height: 84px; margin: 0 auto 6px;"></div>
+          <div data-lottie="14-Toppy-empty-state" style="width: 88px; height: 88px; margin: 0 auto 6px;"></div>
           <h3 class="bl-h4">No forms match your filter</h3>
           <p class="bl-body-sm">Try clearing the search query or switching back to All forms.</p>
           <button class="bl-btn bl-btn-outline bl-btn-sm" id="btn-forms-reset-filter" style="margin-top: 6px;">Reset filters</button>
@@ -1691,7 +1696,10 @@ window.BL_PAGES_CORE = (function () {
               </div>
             `).join('')}
           </div>
-          <p class="bl-body-sm" style="font-size: 11.5px;">The field at the top is the one costing you the most leads. Making it optional, or moving it below the send button's fold, is usually worth more than anything else on this page.</p>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--radius-block); background: var(--bg-surface-subtle);">
+            <div data-lottie="15-Toppy-hint" style="width: 40px; height: 40px; flex-shrink: 0;"></div>
+            <p class="bl-body-sm" style="font-size: 11.5px; margin: 0;">The field at the top is the one costing you the most leads. Making it optional, or moving it below the send button's fold, is usually worth more than anything else on this page.</p>
+          </div>
         </div>
 
         <div class="bl-card stack-md">
@@ -1827,26 +1835,23 @@ window.BL_PAGES_CORE = (function () {
       </section>
 
       <!-- Multi-Point Local Activity & Top-3 Push Block -->
-      <section class="bl-card grid-asymmetric" style="align-items: center; background: radial-gradient(68% 120% at 78% 50%, rgba(185, 131, 255, 0.30) 0%, rgba(216, 235, 255, 0.34) 48%, rgba(255, 255, 255, 0) 80%), var(--gradient-card-glow), var(--bg-surface);">
-        <div class="stack-md" style="gap: 12px;">
-          <div class="bl-eyebrow">
-            GPS-BASED LOCAL ACTIVITY <span class="bl-seo-pill">TOP 3</span>
-          </div>
-          <h3 class="bl-h2" style="font-size: 26px; font-weight: 400;">
-            From every neighborhood <br /><strong>straight to <span class="bl-text-accent">your business</span></strong>
+      <section class="bl-card grid-asymmetric" style="align-items: center; padding: 0; overflow: hidden; background: radial-gradient(62% 110% at 76% 52%, rgba(185, 131, 255, 0.28) 0%, rgba(216, 235, 255, 0.42) 45%, rgba(255, 255, 255, 0) 82%), var(--bg-surface);">
+        <div class="stack-md" style="gap: 14px; padding: 32px 20px 32px 34px;">
+          <h3 class="bl-h2" style="font-size: 30px; line-height: 1.16; font-weight: 400;">
+            From every neighborhood <br /><strong style="font-weight: 700;">straight to your business</strong>
           </h3>
-          <p class="bl-body-sm" style="max-width: 460px;">
-            BridgeLocal builds real local visibility signals across surrounding city zones — driving discovery, route requests, and Google Maps rankings straight into the Top 3.
+          <p class="bl-body-sm" style="max-width: 470px; font-size: 13.5px; line-height: 1.55;">
+            Bridge Local builds real local visibility signals across surrounding city zones &mdash; driving discovery, route requests, and Google Maps rankings straight into the Top 3
           </p>
-          <div class="row-wrap" style="gap: 8px; margin-top: 4px;">
-            <span class="bl-badge bl-badge-tint">8+ City Zones</span>
-            <span class="bl-badge bl-badge-success"><span class="bl-dot bl-dot-success"></span>Top 3 Maps Push</span>
-            <span class="bl-badge bl-badge-info">Avg Rank #16.8 &rarr; #1.2</span>
+          <div class="row-wrap" style="gap: 10px; margin-top: 4px;">
+            <span style="display: inline-flex; align-items: center; padding: 5px 14px; border-radius: 9999px; background: #C084FC; color: #FFFFFF; border: 1px solid #1E2438; font-size: 12px; font-weight: 600;">8+ City Zones</span>
+            <span style="display: inline-flex; align-items: center; padding: 5px 14px; border-radius: 9999px; background: #C084FC; color: #FFFFFF; border: 1px solid #1E2438; font-size: 12px; font-weight: 600;">Top 3 Maps Push</span>
+            <span style="display: inline-flex; align-items: center; padding: 5px 14px; border-radius: 9999px; background: #C084FC; color: #FFFFFF; border: 1px solid #1E2438; font-size: 12px; font-weight: 600;">Avg Rank #16.8 &rarr; #1.2</span>
           </div>
         </div>
 
-        <div style="display: flex; align-items: center; justify-content: center; padding: 12px;">
-          <div data-lottie="Toppy-cars-arrive" role="img" aria-label="Multiple city zones routing to business center" style="width: 100%; max-width: 340px; aspect-ratio: 925 / 910; margin: 0 auto;"></div>
+        <div style="display: flex; align-items: center; justify-content: flex-end; padding: 0;">
+          <div data-lottie="Toppy-cars-arrive" role="img" aria-label="Multiple city zones routing to business center" style="width: 100%; max-width: 360px; aspect-ratio: 925 / 910; margin-left: auto;"></div>
         </div>
       </section>
 
@@ -1900,7 +1905,11 @@ window.BL_PAGES_CORE = (function () {
       <!-- Exact Scan Detail Action Header -->
       <div class="stack-md" style="gap: 10px;">
         <div class="row-between">
-          <button class="back-link" id="btn-scan-back">&larr; All scans</button>
+          ${window.blBreadcrumbs ? window.blBreadcrumbs([
+            { label: 'Business Scan', id: 'btn-scan-back', nav: 'business-scan' },
+            { label: scan.name || 'Business' },
+            { label: 'Scan Report' }
+          ]) : `<button class="back-link" id="btn-scan-back">&larr; All scans</button>`}
           <div class="row-wrap" style="gap: 8px;">
             <span class="bl-body-sm" style="font-size: 12px;">Cost $1.05</span>
             <button class="bl-btn bl-btn-outline bl-btn-sm" data-toast="Open in Grid Scan">Open in Grid Scan</button>
@@ -1920,6 +1929,7 @@ window.BL_PAGES_CORE = (function () {
       <!-- Update Weekly Strip -->
       <div class="bl-card row-between" style="padding: 12px 18px;">
         <div class="row-wrap" style="gap: 12px;">
+          <div data-lottie="13-Toppy-report-ready" style="width: 40px; height: 40px; flex-shrink: 0;"></div>
           <label class="bl-switch"><input type="checkbox" /><strong>Update weekly</strong></label>
           <span class="bl-body-sm">Re-scan every week to show the client their progress &middot; Customer value <strong>$1,500</strong> (estimate)</span>
           <button class="bl-btn bl-btn-ghost bl-btn-sm" style="color: var(--bl-purple-600); padding: 0 6px; height: auto;" data-toast="Change customer value">Change</button>

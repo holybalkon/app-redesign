@@ -998,9 +998,14 @@ window.BL_PROJECTS = (function () {
     ];
     const activeInMore = primaryIds.includes(pState.activeTab) ? null : tabs.find(t => t.id === pState.activeTab);
 
+    const activeTabObj = tabs.find(t => t.id === pState.activeTab) || tabs[0];
     root.innerHTML = `
       <div>
-        <button class="back-link" id="btn-all-projects">&larr; All projects</button>
+        ${window.blBreadcrumbs ? window.blBreadcrumbs([
+          { label: 'Projects', id: 'btn-all-projects', nav: 'projects' },
+          { label: p.name },
+          { label: activeTabObj.label }
+        ]) : `<button class="back-link" id="btn-all-projects">&larr; All projects</button>`}
       </div>
 
       <section class="biz-hero-card">

@@ -335,7 +335,7 @@ window.BL_PAGES_SEO = (function () {
 
       ${!isPopulated ? `
         <div class="bl-empty-state">
-          <div data-lottie="Toppy-waiting" style="width: 96px; height: 96px;"></div>
+          <div data-lottie="14-Toppy-empty-state" style="width: 96px; height: 96px;"></div>
           <h3 class="bl-h4">No audit yet</h3>
           <p class="bl-body-sm" style="max-width: 520px;">Run one to see how this site reads to ChatGPT, Claude, Perplexity and Google's AI Overviews.</p>
         </div>
@@ -977,6 +977,14 @@ window.BL_PAGES_SEO = (function () {
     };
 
     root.innerHTML = `
+      <div>
+        ${window.blBreadcrumbs ? window.blBreadcrumbs([
+          { label: 'Local Presence', nav: 'grid-scan' },
+          { label: 'Grid Scan', id: 'btn-grid-back' },
+          { label: biz.name || 'Business' }
+        ]) : ''}
+      </div>
+
       <!-- Top Timeline & Config Toolbar -->
       <div class="row-between" style="position: relative; z-index: 25;">
         <div class="row-wrap" style="gap: 12px; flex: 1;">
@@ -1092,6 +1100,8 @@ window.BL_PAGES_SEO = (function () {
     `;
 
     document.getElementById('btn-grid-back').addEventListener('click', () => { sState.selectedGridBiz = null; renderGridScan(root, ctx); });
+    const gridBackBtn = document.getElementById('btn-grid-back');
+    if (gridBackBtn) gridBackBtn.addEventListener('click', () => { sState.selectedGridBiz = null; renderGridScan(root, ctx); });
     document.getElementById('btn-grid-comp').addEventListener('click', () => { sState.gridCompOpen = !sState.gridCompOpen; renderGridScanDetail(root, ctx, biz); });
     root.querySelectorAll('[data-gkw]').forEach(b => b.addEventListener('click', () => { sState.gridActiveKw = Number(b.dataset.gkw); renderGridScanDetail(root, ctx, biz); }));
     bindToasts(root, ctx);

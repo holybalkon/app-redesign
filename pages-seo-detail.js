@@ -32,6 +32,7 @@ window.BL_PAGES_SEO_DETAIL = (function () {
       spark: '2,18 14,15 26,17 38,11 50,12 64,6',
       sparkColor: '#2E88F4',
       integrations: ['Ads', 'GA', 'GMB', 'GSC', 'KW'],
+      activeIntegrations: ['GA', 'GMB', 'GSC', 'KW'],
       reports: '20 reports'
     },
     {
@@ -49,6 +50,7 @@ window.BL_PAGES_SEO_DETAIL = (function () {
       spark: '2,19 14,17 26,14 38,15 50,9 64,5',
       sparkColor: '#8B5CF6',
       integrations: ['Ads', 'GA', 'GMB', 'GSC', 'KW'],
+      activeIntegrations: ['Ads', 'GA', 'GSC', 'KW'],
       reports: '10 reports'
     },
     {
@@ -66,6 +68,7 @@ window.BL_PAGES_SEO_DETAIL = (function () {
       spark: '2,20 14,16 26,15 38,10 50,8 64,3',
       sparkColor: '#16A34A',
       integrations: ['Ads', 'GA', 'GMB', 'GSC', 'KW'],
+      activeIntegrations: ['GA', 'GMB', 'GSC', 'KW'],
       reports: '20 reports'
     }
   ];
@@ -138,7 +141,15 @@ window.BL_PAGES_SEO_DETAIL = (function () {
               </div>
 
               <div class="proj-pills-row">
-                ${p.integrations.map(ig => `<span class="proj-loc-chip">${ig}</span>`).join('')}
+                ${p.integrations.map(ig => {
+                  const isActive = (p.activeIntegrations || []).includes(ig);
+                  return `
+                    <span class="proj-loc-chip" title="${ig}: ${isActive ? 'Connected' : 'Not connected'}" style="gap: 5px; ${isActive ? 'background: rgba(185, 131, 255, 0.14); color: var(--text-primary); font-weight: 600;' : 'opacity: 0.48; color: var(--text-muted);'}">
+                      <span style="width: 6px; height: 6px; border-radius: 9999px; ${isActive ? 'background: var(--bl-purple-500);' : 'border: 1.5px solid currentColor;'} display: inline-block;"></span>
+                      <span>${ig}</span>
+                    </span>
+                  `;
+                }).join('')}
               </div>
 
               <div class="biz-metrics-row">
@@ -168,6 +179,16 @@ window.BL_PAGES_SEO_DETAIL = (function () {
                 </svg>
               </div>
 
+              <div class="stack-md" style="gap: 6px;">
+                <span class="bl-kpi-label" style="font-size: 10px;">Quick scans</span>
+                <div class="proj-quick-actions" style="flex-wrap: wrap; gap: 5px;">
+                  <button class="proj-quick-btn" type="button" data-nav="keyword-tracking" data-seo-scan-nav="keyword-tracking">Keyword Tracking</button>
+                  <button class="proj-quick-btn" type="button" data-nav="ai-visibility" data-seo-scan-nav="ai-visibility">AI Visibility</button>
+                  <button class="proj-quick-btn" type="button" data-nav="ai-readiness" data-seo-scan-nav="ai-readiness">AI Readiness</button>
+                  <button class="proj-quick-btn" type="button" data-nav="ai-prompt-studio" data-seo-scan-nav="ai-prompt-studio">AI Prompt Studio</button>
+                </div>
+              </div>
+
               <div class="proj-card-footer">
                 <span class="bl-badge bl-badge-tint biz-cat-pill">${p.reports}</span>
                 <div class="proj-quick-actions">
@@ -192,6 +213,13 @@ window.BL_PAGES_SEO_DETAIL = (function () {
       });
     }
     root.querySelectorAll('[data-seof]').forEach(b => b.addEventListener('click', () => { dState.seoFilter = b.dataset.seof; renderSeoProjects(root, ctx); }));
+    root.querySelectorAll('[data-seo-scan-nav]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const target = btn.dataset.seoScanNav;
+        if (window.BL_NAVIGATE) window.BL_NAVIGATE(target);
+      });
+    });
     root.querySelectorAll('[data-seo-jump]').forEach(btn => {
       btn.addEventListener('click', e => {
         e.stopPropagation();
@@ -218,9 +246,19 @@ window.BL_PAGES_SEO_DETAIL = (function () {
   function renderSeoProjectDetail(root, ctx, proj) {
     ctx.setTopbar(proj.name);
 
+    const tabLabel = dState.projPrimaryTab === 'reports' ? 'Reports' : 'Google Search Console';
+    const crumbItems = [
+      { label: 'SEO Projects', id: 'btn-seo-back', nav: 'seo-projects' },
+      { label: proj.name },
+      { label: tabLabel }
+    ];
+    if (dState.projPrimaryTab === 'gsc' && dState.gscSubTab) {
+      const subMap = { overview: 'Overview', top10: 'Top 10', queries: 'Queries', map: 'Map' };
+      crumbItems.push({ label: subMap[dState.gscSubTab] || dState.gscSubTab });
+    }
     root.innerHTML = `
       <div class="row-between">
-        <button class="back-link" id="btn-seo-back">&lsaquo; SEO Projects / ${proj.name}</button>
+        ${window.blBreadcrumbs ? window.blBreadcrumbs(crumbItems) : `<button class="back-link" id="btn-seo-back">&lsaquo; SEO Projects / ${proj.name}</button>`}
         <div class="row-wrap" style="gap: 8px;">
           <button class="bl-btn bl-btn-outline bl-btn-sm" data-toast="Edit project (local preview)">Edit project</button>
           <button class="bl-btn bl-btn-primary bl-btn-sm" data-toast="Add Project (local preview)">+ Add Project</button>

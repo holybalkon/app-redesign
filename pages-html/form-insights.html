@@ -5232,6 +5232,42 @@ body.cp-client-body {
   background: rgba(255, 255, 255, 0.28);
 }
 
+/* Unified Multi-Level Breadcrumbs */
+.bl-breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.bl-crumb-btn {
+  border: none;
+  background: transparent;
+  padding: 2px 6px;
+  margin-left: -6px;
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+.bl-crumb-btn:hover {
+  background: var(--bg-surface-subtle);
+  color: var(--bl-purple-600);
+}
+.bl-crumb-sep {
+  color: var(--text-muted);
+  opacity: 0.65;
+  user-select: none;
+}
+.bl-crumb-cur {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
 
 </style>
 </head>
@@ -5940,7 +5976,10 @@ body.cp-client-body {
               </div>
             
           </div>
-          <p class="bl-body-sm" style="font-size: 11.5px;">The field at the top is the one costing you the most leads. Making it optional, or moving it below the send button's fold, is usually worth more than anything else on this page.</p>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--radius-block); background: var(--bg-surface-subtle);">
+            <div data-lottie="15-Toppy-hint" style="width: 40px; height: 40px; flex-shrink: 0;" data-lottie-mounted="1"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 1440" width="1080" height="1440" preserveAspectRatio="xMidYMid meet" style="width: 100%; height: 100%; transform: translate3d(0px, 0px, 0px); content-visibility: visible;"><defs><clipPath id="__lottie_element_2"><rect width="1080" height="1440" x="0" y="0"></rect></clipPath><radialGradient id="__lottie_element_11" spreadMethod="pad" gradientUnits="userSpaceOnUse" cx="0" cy="43" r="517" fx="0" fy="43"><stop offset="0%" stop-color="rgb(170,122,236)"></stop><stop offset="50%" stop-color="rgb(185,131,255)"></stop><stop offset="100%" stop-color="rgb(205,168,255)"></stop></radialGradient><linearGradient id="__lottie_element_12" spreadMethod="pad" gradientUnits="userSpaceOnUse" x1="0" y1="-358" x2="0" y2="597"><stop offset="50%" stop-color="rgb(221,198,255)" stop-opacity="0"></stop><stop offset="100%" stop-color="rgb(221,198,255)" stop-opacity="0.550000011920929"></stop></linearGradient><radialGradient id="__lottie_element_16" spreadMethod="pad" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="169.91099548339844" fx="0" fy="0"><stop offset="0%" stop-color="rgb(31,42,68)" stop-opacity="0.2800000011920929"></stop><stop offset="100%" stop-color="rgb(31,42,68)" stop-opacity="0"></stop></radialGradient></defs><g clip-path="url(#__lottie_element_2)"><g transform="matrix(0.999686062335968,0,0,0.999686062335968,430,1100.0999755859375)" opacity="0.99979572" style="display: block;"><g opacity="1" transform="matrix(1,0,0,0.15325669944286346,0,0)"><path fill="url(#__lottie_element_16)" fill-opacity="1" d=" M0,-169.91099548339844 C93.77388000488281,-169.91099548339844 169.91099548339844,-93.77388000488281 169.91099548339844,0 C169.91099548339844,93.77388000488281 93.77388000488281,169.91099548339844 0,169.91099548339844 C-93.77388000488281,169.91099548339844 -169.91099548339844,93.77388000488281 -169.91099548339844,0 C-169.91099548339844,-93.77388000488281 -93.77388000488281,-169.91099548339844 0,-169.91099548339844z"></path></g></g><g transform="matrix(0.6510000228881836,0,0,0.6510000228881836,430,649.5263671875)" opacity="1" style="display: block;"><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path fill="url(#__lottie_element_11)" fill-opacity="1" d=" M0,-358 C198,-358 358,-198 358,0 C358,170 290,320 30,575 C10,595 -10,595 -30,575 C-290,320 -358,170 -358,0 C-358,-198 -198,-358 0,-358z"></path></g><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path fill="url(#__lottie_element_12)" fill-opacity="1" d=" M0,-358 C198,-358 358,-198 358,0 C358,170 290,320 30,575 C10,595 -10,595 -30,575 C-290,320 -358,170 -358,0 C-358,-198 -198,-358 0,-358z"></path></g><g opacity="1" transform="matrix(1,0,0,1,0,0)"><g opacity="1" transform="matrix(0.9902680516242981,-0.13917310535907745,0.13917310535907745,0.9902680516242981,6,-108)"><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path fill="rgb(247,248,250)" fill-opacity="1" d=" M50,-34 C50,-61.595001220703125 27.594999313354492,-84 0,-84 C0,-84 0,-84 0,-84 C-27.594999313354492,-84 -50,-61.595001220703125 -50,-34 C-50,-34 -50,34 -50,34 C-50,61.595001220703125 -27.594999313354492,84 0,84 C0,84 0,84 0,84 C27.594999313354492,84 50,61.595001220703125 50,34 C50,34 50,-34 50,-34z"></path></g><g opacity="0" transform="matrix(1,0,0,1,0,0)"><path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(247,248,250)" stroke-opacity="1" stroke-width="38" d=" M-54,34 C-18,-32.66999816894531 18,-32.66999816894531 54,34"></path></g></g><g opacity="1" transform="matrix(0.9902680516242981,-0.13917310535907745,0.13917310535907745,0.9902680516242981,191,-133)"><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path fill="rgb(247,248,250)" fill-opacity="1" d=" M50,-34 C50,-61.595001220703125 27.594999313354492,-84 0,-84 C0,-84 0,-84 0,-84 C-27.594999313354492,-84 -50,-61.595001220703125 -50,-34 C-50,-34 -50,34 -50,34 C-50,61.595001220703125 -27.594999313354492,84 0,84 C0,84 0,84 0,84 C27.594999313354492,84 50,61.595001220703125 50,34 C50,34 50,-34 50,-34z"></path></g><g opacity="0" transform="matrix(1,0,0,1,0,0)"><path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(247,248,250)" stroke-opacity="1" stroke-width="38" d=" M-54,34 C-18,-32.66999816894531 18,-32.66999816894531 54,34"></path></g></g></g></g><g transform="matrix(1,0,0,1,0,0)" opacity="1" style="display: block;"><g opacity="1" transform="matrix(1,0,0,1,840,650)"><g opacity="0" transform="matrix(1,0,0,1,-52.609283447265625,0)"><path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(185,131,255)" stroke-opacity="1" stroke-width="16" d=" M-16,-30 C-16,-30 16,0 16,0 C16,0 -16,30 -16,30"></path></g><g opacity="0" transform="matrix(1,0,0,1,0,0)"><path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(185,131,255)" stroke-opacity="1" stroke-width="16" d=" M-16,-30 C-16,-30 16,0 16,0 C16,0 -16,30 -16,30"></path></g><g opacity="0" transform="matrix(1,0,0,1,56,0)"><path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(185,131,255)" stroke-opacity="1" stroke-width="16" d=" M-16,-30 C-16,-30 16,0 16,0 C16,0 -16,30 -16,30"></path></g></g></g></g></svg></div>
+            <p class="bl-body-sm" style="font-size: 11.5px; margin: 0;">The field at the top is the one costing you the most leads. Making it optional, or moving it below the send button's fold, is usually worth more than anything else on this page.</p>
+          </div>
         </div>
 
         <div class="bl-card stack-md">

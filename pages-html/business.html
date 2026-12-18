@@ -5232,6 +5232,42 @@ body.cp-client-body {
   background: rgba(255, 255, 255, 0.28);
 }
 
+/* Unified Multi-Level Breadcrumbs */
+.bl-breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.bl-crumb-btn {
+  border: none;
+  background: transparent;
+  padding: 2px 6px;
+  margin-left: -6px;
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+.bl-crumb-btn:hover {
+  background: var(--bg-surface-subtle);
+  color: var(--bl-purple-600);
+}
+.bl-crumb-sep {
+  color: var(--text-muted);
+  opacity: 0.65;
+  user-select: none;
+}
+.bl-crumb-cur {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
 
 </style>
 </head>
@@ -5399,154 +5435,7 @@ body.cp-client-body {
         </div>
       </header>
 
-      <main class="app-content" id="app-root">
-      <div>
-        <button class="back-link" id="btn-back-dash">‹ Back</button>
-      </div>
-
-      <!-- Business Header Card + 8 Horizontal Tabs (Exact Prod Structure) -->
-      <section class="biz-hero-card">
-        <div class="biz-hero-top">
-          <div class="biz-hero-id">
-            <div class="biz-hero-avatar">C</div>
-            <div>
-              <h2 class="bl-h3" style="margin-bottom: 6px;">Classic Basement Waterproofing London</h2>
-              <div class="row-wrap" style="gap: 8px;">
-                <span class="bl-badge bl-badge-success"><span class="bl-dot bl-dot-success"></span>Open</span>
-                <span class="bl-badge bl-badge-dark">✓ Verified</span>
-                <span class="bl-badge bl-badge-tint">Waterproofing service</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <nav class="biz-tabs" role="tablist" aria-label="Business Sections">
-          
-            <button class="biz-tab-btn is-active" data-tab="ai" role="tab">
-              <span>AI Analysis</span>
-              <span class="biz-tab-pill is-accent">$2.50</span>
-            </button>
-          
-            <button class="biz-tab-btn " data-tab="profile" role="tab">
-              <span>Profile</span>
-              
-            </button>
-          
-            <button class="biz-tab-btn " data-tab="reviews" role="tab">
-              <span>Reviews</span>
-              <span class="biz-tab-pill is-warning">6</span>
-            </button>
-          
-            <button class="biz-tab-btn " data-tab="performance" role="tab">
-              <span>Performance</span>
-              
-            </button>
-          
-            <button class="biz-tab-btn " data-tab="keywords" role="tab">
-              <span>Keywords</span>
-              
-            </button>
-          
-            <button class="biz-tab-btn " data-tab="media" role="tab">
-              <span>Media</span>
-              
-            </button>
-          
-            <button class="biz-tab-btn " data-tab="posts" role="tab">
-              <span>Posts</span>
-              
-            </button>
-          
-            <button class="biz-tab-btn " data-tab="wordpress" role="tab">
-              <span>WordPress</span>
-              
-            </button>
-          
-        </nav>
-      </section>
-
-      <section id="tab-panel" class="stack-md">
-        <section class="bl-card ai-paywall-card stack-md">
-          <div class="row-between">
-            <div class="row-wrap" style="gap: 8px;">
-              <span class="bl-badge bl-badge-accent">Paid Feature</span>
-              <span class="bl-badge bl-badge-tint">$2.50 per audit</span>
-            </div>
-            <span class="bl-body-sm">Current balance: <strong>$47.51</strong></span>
-          </div>
-
-          <div>
-            <h3 class="bl-h2" style="margin-bottom: 6px;">AI Profile Analysis for Classic Basement Waterproofing London</h3>
-            <p class="bl-body" style="max-width: 720px;">
-              Get a complete AI-powered audit of your Google Business Profile, Website Local SEO, Search Keywords, Reviews, and a 30-day execution plan with ready-to-publish texts.
-            </p>
-          </div>
-
-          <div class="ai-billing-box ">
-            <div class="ai-billing-text">
-              <strong>Paid action notice:</strong> Running this AI Analysis costs <strong>$2.50</strong>. The amount will be deducted from your BridgeLocal balance (<strong>$47.51</strong> → <strong>$45.01</strong>) only after you confirm below.
-            </div>
-            <div class="row-wrap" style="gap: 10px;">
-              <button class="bl-btn bl-btn-primary" type="button" id="btn-unlock-ai">
-                Run AI Analysis ($2.50)
-              </button>
-            </div>
-          </div>
-
-          <div>
-            <div class="bl-label" style="margin-bottom: 10px;">What is included in this $2.50 audit</div>
-            <div class="ai-value-grid">
-              <div class="ai-value-item">
-                <span class="ai-value-dot">1</span>
-                <div>
-                  <div class="ai-value-title">Profile Score &amp; 9-Signal Breakdown</div>
-                  <div class="ai-value-desc">Pinpoints exact score gaps across completeness, categories, keywords &amp; media.</div>
-                </div>
-              </div>
-              <div class="ai-value-item">
-                <span class="ai-value-dot">2</span>
-                <div>
-                  <div class="ai-value-title">Critical Issues (Problem → Impact → Solution)</div>
-                  <div class="ai-value-desc">Shows where you are losing customers right now and how to fix it.</div>
-                </div>
-              </div>
-              <div class="ai-value-item">
-                <span class="ai-value-dot">3</span>
-                <div>
-                  <div class="ai-value-title">11-Point Website Local SEO Audit</div>
-                  <div class="ai-value-desc">Checks JSON-LD schema, H1 structure, Meta tags, Open Graph &amp; UTM tracking.</div>
-                </div>
-              </div>
-              <div class="ai-value-item">
-                <span class="ai-value-dot">4</span>
-                <div>
-                  <div class="ai-value-title">Keywords, Reviews &amp; Performance Deep-Dive</div>
-                  <div class="ai-value-desc">Untapped local search terms, sentiment patterns &amp; Maps vs Search insights.</div>
-                </div>
-              </div>
-              <div class="ai-value-item">
-                <span class="ai-value-dot">5</span>
-                <div>
-                  <div class="ai-value-title">30-Day Step-by-Step Action Plan</div>
-                  <div class="ai-value-desc">Interactive weekly checklist to track improvements across your team.</div>
-                </div>
-              </div>
-              <div class="ai-value-item">
-                <span class="ai-value-dot">6</span>
-                <div>
-                  <div class="ai-value-title">Ready-to-Use AI Texts (1-Click Apply)</div>
-                  <div class="ai-value-desc">Optimized GBP description &amp; review replies you can publish in 1 click.</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <p class="bl-body-sm" style="opacity: 0.85;">
-            No charge until you click <strong>Run AI Analysis ($2.50)</strong>. Once generated, you can revisit this report anytime for free.
-          </p>
-        </section>
-      </section>
-    </main>
+      <main class="app-content" id="app-root"></main>
 
       <footer class="app-footer-strip">
         <div class="row-wrap" style="gap: 12px;">

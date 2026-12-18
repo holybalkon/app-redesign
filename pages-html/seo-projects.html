@@ -5232,6 +5232,42 @@ body.cp-client-body {
   background: rgba(255, 255, 255, 0.28);
 }
 
+/* Unified Multi-Level Breadcrumbs */
+.bl-breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.bl-crumb-btn {
+  border: none;
+  background: transparent;
+  padding: 2px 6px;
+  margin-left: -6px;
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+.bl-crumb-btn:hover {
+  background: var(--bg-surface-subtle);
+  color: var(--bl-purple-600);
+}
+.bl-crumb-sep {
+  color: var(--text-muted);
+  opacity: 0.65;
+  user-select: none;
+}
+.bl-crumb-cur {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
 
 </style>
 </head>
@@ -5441,7 +5477,32 @@ body.cp-client-body {
               </div>
 
               <div class="proj-pills-row">
-                <span class="proj-loc-chip">Ads</span><span class="proj-loc-chip">GA</span><span class="proj-loc-chip">GMB</span><span class="proj-loc-chip">GSC</span><span class="proj-loc-chip">KW</span>
+                
+                    <span class="proj-loc-chip" title="Ads: Not connected" style="gap: 5px; opacity: 0.48; color: var(--text-muted);">
+                      <span style="width: 6px; height: 6px; border-radius: 9999px; border: 1.5px solid currentColor; display: inline-block;"></span>
+                      <span>Ads</span>
+                    </span>
+                  
+                    <span class="proj-loc-chip" title="GA: Connected" style="gap: 5px; background: rgba(185, 131, 255, 0.14); color: var(--text-primary); font-weight: 600;">
+                      <span style="width: 6px; height: 6px; border-radius: 9999px; background: var(--bl-purple-500); display: inline-block;"></span>
+                      <span>GA</span>
+                    </span>
+                  
+                    <span class="proj-loc-chip" title="GMB: Connected" style="gap: 5px; background: rgba(185, 131, 255, 0.14); color: var(--text-primary); font-weight: 600;">
+                      <span style="width: 6px; height: 6px; border-radius: 9999px; background: var(--bl-purple-500); display: inline-block;"></span>
+                      <span>GMB</span>
+                    </span>
+                  
+                    <span class="proj-loc-chip" title="GSC: Connected" style="gap: 5px; background: rgba(185, 131, 255, 0.14); color: var(--text-primary); font-weight: 600;">
+                      <span style="width: 6px; height: 6px; border-radius: 9999px; background: var(--bl-purple-500); display: inline-block;"></span>
+                      <span>GSC</span>
+                    </span>
+                  
+                    <span class="proj-loc-chip" title="KW: Connected" style="gap: 5px; background: rgba(185, 131, 255, 0.14); color: var(--text-primary); font-weight: 600;">
+                      <span style="width: 6px; height: 6px; border-radius: 9999px; background: var(--bl-purple-500); display: inline-block;"></span>
+                      <span>KW</span>
+                    </span>
+                  
               </div>
 
               <div class="biz-metrics-row">
@@ -5469,6 +5530,16 @@ body.cp-client-body {
                 <svg width="68" height="24" viewBox="0 0 68 24" aria-hidden="true" style="flex-shrink: 0;">
                   <polyline fill="none" stroke="#2E88F4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="2,18 14,15 26,17 38,11 50,12 64,6"></polyline>
                 </svg>
+              </div>
+
+              <div class="stack-md" style="gap: 6px;">
+                <span class="bl-kpi-label" style="font-size: 10px;">Quick scans</span>
+                <div class="proj-quick-actions" style="flex-wrap: wrap; gap: 5px;">
+                  <button class="proj-quick-btn" type="button" data-nav="keyword-tracking" data-seo-scan-nav="keyword-tracking">Keyword Tracking</button>
+                  <button class="proj-quick-btn" type="button" data-nav="ai-visibility" data-seo-scan-nav="ai-visibility">AI Visibility</button>
+                  <button class="proj-quick-btn" type="button" data-nav="ai-readiness" data-seo-scan-nav="ai-readiness">AI Readiness</button>
+                  <button class="proj-quick-btn" type="button" data-nav="ai-prompt-studio" data-seo-scan-nav="ai-prompt-studio">AI Prompt Studio</button>
+                </div>
               </div>
 
               <div class="proj-card-footer">
@@ -5501,7 +5572,32 @@ body.cp-client-body {
               </div>
 
               <div class="proj-pills-row">
-                <span class="proj-loc-chip">Ads</span><span class="proj-loc-chip">GA</span><span class="proj-loc-chip">GMB</span><span class="proj-loc-chip">GSC</span><span class="proj-loc-chip">KW</span>
+                
+                    <span class="proj-loc-chip" title="Ads: Connected" style="gap: 5px; background: rgba(185, 131, 255, 0.14); color: var(--text-primary); font-weight: 600;">
+                      <span style="width: 6px; height: 6px; border-radius: 9999px; background: var(--bl-purple-500); display: inline-block;"></span>
+                      <span>Ads</span>
+                    </span>
+                  
+                    <span class="proj-loc-chip" title="GA: Connected" style="gap: 5px; background: rgba(185, 131, 255, 0.14); color: var(--text-primary); font-weight: 600;">
+                      <span style="width: 6px; height: 6px; border-radius: 9999px; background: var(--bl-purple-500); display: inline-block;"></span>
+                      <span>GA</span>
+                    </span>
+                  
+                    <span class="proj-loc-chip" title="GMB: Not connected" style="gap: 5px; opacity: 0.48; color: var(--text-muted);">
+                      <span style="width: 6px; height: 6px; border-radius: 9999px; border: 1.5px solid currentColor; display: inline-block;"></span>
+                      <span>GMB</span>
+                    </span>
+                  
+                    <span class="proj-loc-chip" title="GSC: Connected" style="gap: 5px; background: rgba(185, 131, 255, 0.14); color: var(--text-primary); font-weight: 600;">
+                      <span style="width: 6px; height: 6px; border-radius: 9999px; background: var(--bl-purple-500); display: inline-block;"></span>
+                      <span>GSC</span>
+                    </span>
+                  
+                    <span class="proj-loc-chip" title="KW: Connected" style="gap: 5px; background: rgba(185, 131, 255, 0.14); color: var(--text-primary); font-weight: 600;">
+                      <span style="width: 6px; height: 6px; border-radius: 9999px; background: var(--bl-purple-500); display: inline-block;"></span>
+                      <span>KW</span>
+                    </span>
+                  
               </div>
 
               <div class="biz-metrics-row">
@@ -5529,6 +5625,16 @@ body.cp-client-body {
                 <svg width="68" height="24" viewBox="0 0 68 24" aria-hidden="true" style="flex-shrink: 0;">
                   <polyline fill="none" stroke="#8B5CF6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="2,19 14,17 26,14 38,15 50,9 64,5"></polyline>
                 </svg>
+              </div>
+
+              <div class="stack-md" style="gap: 6px;">
+                <span class="bl-kpi-label" style="font-size: 10px;">Quick scans</span>
+                <div class="proj-quick-actions" style="flex-wrap: wrap; gap: 5px;">
+                  <button class="proj-quick-btn" type="button" data-nav="keyword-tracking" data-seo-scan-nav="keyword-tracking">Keyword Tracking</button>
+                  <button class="proj-quick-btn" type="button" data-nav="ai-visibility" data-seo-scan-nav="ai-visibility">AI Visibility</button>
+                  <button class="proj-quick-btn" type="button" data-nav="ai-readiness" data-seo-scan-nav="ai-readiness">AI Readiness</button>
+                  <button class="proj-quick-btn" type="button" data-nav="ai-prompt-studio" data-seo-scan-nav="ai-prompt-studio">AI Prompt Studio</button>
+                </div>
               </div>
 
               <div class="proj-card-footer">
@@ -5561,7 +5667,32 @@ body.cp-client-body {
               </div>
 
               <div class="proj-pills-row">
-                <span class="proj-loc-chip">Ads</span><span class="proj-loc-chip">GA</span><span class="proj-loc-chip">GMB</span><span class="proj-loc-chip">GSC</span><span class="proj-loc-chip">KW</span>
+                
+                    <span class="proj-loc-chip" title="Ads: Not connected" style="gap: 5px; opacity: 0.48; color: var(--text-muted);">
+                      <span style="width: 6px; height: 6px; border-radius: 9999px; border: 1.5px solid currentColor; display: inline-block;"></span>
+                      <span>Ads</span>
+                    </span>
+                  
+                    <span class="proj-loc-chip" title="GA: Connected" style="gap: 5px; background: rgba(185, 131, 255, 0.14); color: var(--text-primary); font-weight: 600;">
+                      <span style="width: 6px; height: 6px; border-radius: 9999px; background: var(--bl-purple-500); display: inline-block;"></span>
+                      <span>GA</span>
+                    </span>
+                  
+                    <span class="proj-loc-chip" title="GMB: Connected" style="gap: 5px; background: rgba(185, 131, 255, 0.14); color: var(--text-primary); font-weight: 600;">
+                      <span style="width: 6px; height: 6px; border-radius: 9999px; background: var(--bl-purple-500); display: inline-block;"></span>
+                      <span>GMB</span>
+                    </span>
+                  
+                    <span class="proj-loc-chip" title="GSC: Connected" style="gap: 5px; background: rgba(185, 131, 255, 0.14); color: var(--text-primary); font-weight: 600;">
+                      <span style="width: 6px; height: 6px; border-radius: 9999px; background: var(--bl-purple-500); display: inline-block;"></span>
+                      <span>GSC</span>
+                    </span>
+                  
+                    <span class="proj-loc-chip" title="KW: Connected" style="gap: 5px; background: rgba(185, 131, 255, 0.14); color: var(--text-primary); font-weight: 600;">
+                      <span style="width: 6px; height: 6px; border-radius: 9999px; background: var(--bl-purple-500); display: inline-block;"></span>
+                      <span>KW</span>
+                    </span>
+                  
               </div>
 
               <div class="biz-metrics-row">
@@ -5589,6 +5720,16 @@ body.cp-client-body {
                 <svg width="68" height="24" viewBox="0 0 68 24" aria-hidden="true" style="flex-shrink: 0;">
                   <polyline fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="2,20 14,16 26,15 38,10 50,8 64,3"></polyline>
                 </svg>
+              </div>
+
+              <div class="stack-md" style="gap: 6px;">
+                <span class="bl-kpi-label" style="font-size: 10px;">Quick scans</span>
+                <div class="proj-quick-actions" style="flex-wrap: wrap; gap: 5px;">
+                  <button class="proj-quick-btn" type="button" data-nav="keyword-tracking" data-seo-scan-nav="keyword-tracking">Keyword Tracking</button>
+                  <button class="proj-quick-btn" type="button" data-nav="ai-visibility" data-seo-scan-nav="ai-visibility">AI Visibility</button>
+                  <button class="proj-quick-btn" type="button" data-nav="ai-readiness" data-seo-scan-nav="ai-readiness">AI Readiness</button>
+                  <button class="proj-quick-btn" type="button" data-nav="ai-prompt-studio" data-seo-scan-nav="ai-prompt-studio">AI Prompt Studio</button>
+                </div>
               </div>
 
               <div class="proj-card-footer">

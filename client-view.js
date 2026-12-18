@@ -40,7 +40,9 @@ window.BL_CLIENT_VIEW = (function () {
     // Local Engagement tab state
     expandedRouteIdx: -1,
     // Photos tab state
-    extraUploadedPhotos: []
+    extraUploadedPhotos: [],
+    // Achievements & Momentum state
+    achievementPeriod: 'today' // 'today' | 'week'
   };
 
   const CLIENT_PROFILES = {
@@ -1376,7 +1378,154 @@ window.BL_CLIENT_VIEW = (function () {
   /* ------------------------------------------------------------------------
      TAB 0: HOME (Simple Client Platform Overview)
      ------------------------------------------------------------------------ */
+  function getToppyAssistantState(client) {
+    const photosUploaded = cvState.extraUploadedPhotos.length;
+    if (cvState.activeTab === 'reviews') {
+      return {
+        lottie: '11-Toppy-new-review',
+        title: '5.0★ Review Streak',
+        status: `${client.reviewsTotal} reviews · 100% replied`,
+        message: 'Auto-reply answered Stan Ball’s 5★ review in 2 minutes. Keep the streak going!'
+      };
+    }
+    if (cvState.activeTab === 'posts') {
+      return cvState.nextPostApproved
+        ? {
+            lottie: '07-Toppy-success',
+            title: 'Post Scheduled!',
+            status: 'Next post ready to publish',
+            message: 'Great job! Your next Google Business Profile post is approved and queued.'
+          }
+        : {
+            lottie: '12-Toppy-needs-attention',
+            title: '1 Post Waiting',
+            status: 'Takes 1 click to approve',
+            message: 'Review and approve your next scheduled Google post so it goes live on time.'
+          };
+    }
+    if (cvState.activeTab === 'maps') {
+      return {
+        lottie: '09-Toppy-top-3',
+        title: 'Top 3 Momentum',
+        status: '+3 avg rank this week',
+        message: 'You’re in the Top 3 across 62% of your local grid. Tap any pin to inspect competitors.'
+      };
+    }
+    if (cvState.activeTab === 'routes') {
+      return {
+        lottie: 'Toppy-cars-arrive',
+        title: 'Local Routes Active',
+        status: '4 of 6 trips done today',
+        message: 'Daily neighborhood engagement trips are running smoothly and boosting local signals.'
+      };
+    }
+    if (cvState.activeTab === 'photos') {
+      return {
+        lottie: photosUploaded > 0 ? '07-Toppy-success' : '05-Toppy-got-it',
+        title: photosUploaded > 0 ? `${photosUploaded} Photo${photosUploaded > 1 ? 's' : ''} Sent!` : 'Photo Queue Ready',
+        status: 'Team reviews before publishing',
+        message: 'Upload job-site or team photos anytime — your agency team optimizes and schedules them.'
+      };
+    }
+    if (cvState.activeTab === 'ai-readiness' || cvState.activeTab === 'ai-visibility') {
+      return {
+        lottie: '13-Toppy-report-ready',
+        title: 'AI Report Ready',
+        status: 'Profile readable by AI search',
+        message: 'Your business details are structured for ChatGPT, Gemini, and Google AI Overviews.'
+      };
+    }
+    const allTodayDone = cvState.nextPostApproved && photosUploaded > 0;
+    return {
+      lottie: allTodayDone ? '07-Toppy-success' : (cvState.nextPostApproved ? '10-Toppy-business-connected' : '15-Toppy-hint'),
+      title: allTodayDone ? 'All Caught Up!' : 'Toppy Assistant',
+      status: `Profile healthy · ${client.profileScore}/100`,
+      message: cvState.nextPostApproved
+        ? 'Your weekly post is scheduled! Upload a fresh job-site photo to boost today’s score.'
+        : '1 quick win waiting: approve your next Google post to complete today’s checklist.'
+    };
+  }
+
   function renderTabHome(client) {
+    const photosUploaded = cvState.extraUploadedPhotos.length;
+    const isToday = cvState.achievementPeriod !== 'week';
+
+    const todayWins = [
+      {
+        id: 'review-today',
+        lottie: '11-Toppy-new-review',
+        title: '5★ Review Answered',
+        metric: 'Auto-replied to Stan Ball in 2m',
+        badge: '<span class="bl-badge bl-badge-success">Done</span>',
+        done: true,
+        tab: 'reviews'
+      },
+      {
+        id: 'routes-today',
+        lottie: 'Toppy-cars-arrive',
+        title: 'Local Routes Active',
+        metric: '4 of 6 neighborhood trips done today',
+        badge: '<span class="bl-badge bl-badge-success">On track</span>',
+        done: true,
+        tab: 'routes'
+      },
+      {
+        id: 'post-today',
+        lottie: cvState.nextPostApproved ? '07-Toppy-success' : '12-Toppy-needs-attention',
+        title: cvState.nextPostApproved ? 'Google Post Approved' : 'Approve Next Post',
+        metric: cvState.nextPostApproved ? 'Scheduled for Google Maps & Search' : '1 draft waiting for your 1-click OK',
+        badge: cvState.nextPostApproved ? '<span class="bl-badge bl-badge-success">Done</span>' : '<span class="bl-badge bl-badge-warn">Waiting</span>',
+        done: cvState.nextPostApproved,
+        tab: 'posts',
+        quickApprove: !cvState.nextPostApproved
+      }
+    ];
+
+    const weekWins = [
+      {
+        id: 'maps-week',
+        lottie: '09-Toppy-top-3',
+        title: 'Top 3 Map Rankings',
+        metric: '+3 avg positions · 62% Top 3 coverage',
+        badge: '<span class="bl-badge bl-badge-success">+3 rank</span>',
+        done: true,
+        tab: 'maps'
+      },
+      {
+        id: 'reviews-week',
+        lottie: '11-Toppy-new-review',
+        title: '4 New 5★ Reviews',
+        metric: '100% answered · holding 5.0★ rating',
+        badge: '<span class="bl-badge bl-badge-success">100%</span>',
+        done: true,
+        tab: 'reviews'
+      },
+      {
+        id: 'profile-week',
+        lottie: '13-Toppy-report-ready',
+        title: `Profile Score +${client.profileScore - client.profilePrevScore} pts`,
+        metric: `Climbed ${client.profilePrevScore} → ${client.profileScore}/100 this month`,
+        badge: '<span class="bl-badge bl-badge-success">Growing</span>',
+        done: true,
+        tab: 'profile'
+      },
+      {
+        id: 'photos-week',
+        lottie: photosUploaded > 0 ? '07-Toppy-success' : 'Toppy-cars-arrive',
+        title: photosUploaded > 0 ? `${photosUploaded} Fresh Photo${photosUploaded > 1 ? 's' : ''} Sent` : '18 Local Trips Done',
+        metric: photosUploaded > 0 ? 'Sent to agency review queue this week' : '100% on-schedule local engagement',
+        badge: '<span class="bl-badge bl-badge-success">Active</span>',
+        done: true,
+        tab: photosUploaded > 0 ? 'photos' : 'routes'
+      }
+    ];
+
+    const activeWins = isToday ? todayWins : weekWins;
+    const doneWinsCount = activeWins.filter(w => w.done).length;
+    const totalWinsCount = activeWins.length;
+    const progressPct = Math.round((doneWinsCount / totalWinsCount) * 100);
+    const allDone = doneWinsCount === totalWinsCount;
+
     const kpis = [
       { label: 'Google Rating', val: `${client.rating} ★`, sub: `${client.reviewsTotal} total reviews · 100% answered`, tab: 'reviews', tone: 'var(--bl-amber-500)' },
       { label: 'Avg Map Rank', val: '#5.3', sub: '97% visibility across 7×15km grid', tab: 'maps', tone: 'var(--bl-green-600)' },
@@ -1390,6 +1539,7 @@ window.BL_CLIENT_VIEW = (function () {
         sub: cvState.nextPostApproved ? 'Scheduled for automatic publishing on Google Business Profile.' : 'One quick review before it goes live to Google Maps & Search.',
         btn: cvState.nextPostApproved ? 'View post' : 'Review post',
         tab: 'posts',
+        quickApprove: !cvState.nextPostApproved,
         badge: cvState.nextPostApproved ? '<span class="bl-badge bl-badge-success">Approved</span>' : '<span class="bl-badge bl-badge-warn">1 waiting</span>'
       },
       {
@@ -1397,7 +1547,7 @@ window.BL_CLIENT_VIEW = (function () {
         sub: 'Upload photos directly here — nothing goes to Google until your agency team approves and schedules it.',
         btn: 'Upload photos',
         tab: 'photos',
-        badge: '<span class="bl-badge bl-badge-info">10 in queue</span>'
+        badge: `<span class="bl-badge bl-badge-info">${10 + photosUploaded} in queue</span>`
       },
       {
         title: 'Check Map rankings & AI Readiness',
@@ -1412,20 +1562,80 @@ window.BL_CLIENT_VIEW = (function () {
       <div class="stack-md">
         <section class="cv-home-welcome">
           <div class="stack-md" style="gap: 8px;">
-            <div class="bl-eyebrow">WEEKLY CLIENT SUMMARY</div>
+            <div class="bl-eyebrow">CLIENT COMMAND CENTER</div>
             <h2 class="bl-h2" style="font-size: 22px;">
-              Everything looks steady for <strong>${client.shortName}</strong>
+              ${allDone && isToday ? `All daily wins complete for <strong>${client.shortName}</strong>!` : `Everything looks steady for <strong>${client.shortName}</strong>`}
             </h2>
             <p class="bl-body-sm" style="max-width: 540px;">
-              Your Google Business Profile is holding a <strong>${client.rating}★</strong> rating with 100% review replies. Use the sections on the left to check Map rankings, approve posts, or send new photos.
+              Your Google Business Profile is holding a <strong>${client.rating}★</strong> rating with 100% review replies. Track your daily &amp; weekly wins below, or jump straight into an action.
             </p>
             <div class="row-wrap" style="gap: 8px; margin-top: 4px;">
-              <button type="button" class="bl-btn bl-btn-primary bl-btn-sm" data-cv-switchtab="photos">+ Upload photos</button>
+              ${!cvState.nextPostApproved ? `<button type="button" class="bl-btn bl-btn-primary bl-btn-sm" data-cv-quick-approve="1">Approve next post (1-click)</button>` : ''}
+              <button type="button" class="bl-btn ${cvState.nextPostApproved ? 'bl-btn-primary' : 'bl-btn-outline'} bl-btn-sm" data-cv-switchtab="photos">+ Upload photos</button>
               <button type="button" class="bl-btn bl-btn-outline bl-btn-sm" data-cv-switchtab="maps">View Map rankings</button>
             </div>
           </div>
           <div style="display: flex; align-items: center; justify-content: center;">
-            <div data-lottie="Toppy-hello" style="width: 112px; height: 112px;"></div>
+            <div data-lottie="${allDone && isToday ? '07-Toppy-success' : 'Toppy-hello'}" style="width: 132px; height: 132px;"></div>
+          </div>
+        </section>
+
+        <!-- Interactive Daily & Weekly Achievements Hub -->
+        <section class="cv-achievements-card" aria-label="Your Achievements">
+          <div class="cv-ach-header">
+            <div class="row-wrap" style="gap: 10px;">
+              <strong style="font-size: 15.5px;">Your Achievements</strong>
+              <span class="cv-streak-pill">&#128293; 6-day momentum streak</span>
+            </div>
+            <div class="bl-segmented" role="tablist" aria-label="Achievement timeframe">
+              <button type="button" class="bl-segmented-btn ${isToday ? 'is-active' : ''}" data-cv-ach-period="today" style="padding: 5px 12px; font-size: 12px;">Today</button>
+              <button type="button" class="bl-segmented-btn ${!isToday ? 'is-active' : ''}" data-cv-ach-period="week" style="padding: 5px 12px; font-size: 12px;">This Week</button>
+            </div>
+          </div>
+
+          <div class="cv-ach-hero">
+            <div class="cv-ach-lottie-box">
+              <div data-lottie="${isToday ? (allDone ? '07-Toppy-success' : '11-Toppy-new-review') : '09-Toppy-top-3'}" style="width: 76px; height: 76px;"></div>
+            </div>
+            <div class="cv-ach-progress-wrap">
+              <div class="row-between" style="gap: 8px; flex-wrap: wrap;">
+                <strong style="font-size: 14px;">
+                  ${isToday
+                    ? (allDone ? 'Today’s checklist is 100% complete!' : `${doneWinsCount} of ${totalWinsCount} daily wins achieved`)
+                    : `${doneWinsCount} of ${totalWinsCount} weekly milestones hit`}
+                </strong>
+                <span class="bl-body-sm" style="font-size: 12px; font-weight: 600; color: ${allDone ? 'var(--bl-green-600)' : 'var(--text-secondary)'};">${progressPct}%</span>
+              </div>
+              <div class="cv-ach-progress-track">
+                <div class="cv-ach-progress-fill" style="width: ${progressPct}%;"></div>
+              </div>
+              <span class="bl-body-sm" style="font-size: 12px;">
+                ${isToday
+                  ? (allDone ? 'Toppy says: Awesome work today — your profile is working on autopilot.' : 'Approve your waiting Google post to hit 100% for today.')
+                  : 'You climbed +3 spots in local Map rankings and kept a 100% review reply rate this week.'}
+              </span>
+            </div>
+            <button type="button" class="bl-btn bl-btn-outline bl-btn-sm" id="cv-btn-celebrate" style="font-size: 12px; white-space: nowrap;">
+              ${allDone ? 'Replay win &#127881;' : 'Preview Toppy &#10024;'}
+            </button>
+          </div>
+
+          <div class="cv-ach-grid ${!isToday ? 'is-4' : ''}">
+            ${activeWins.map(w => `
+              <div class="cv-ach-item ${w.done ? 'is-done' : 'is-pending'}" ${w.quickApprove ? 'data-cv-quick-approve="1"' : `data-cv-switchtab="${w.tab}"`}>
+                <div class="cv-ach-mini-lottie">
+                  <div data-lottie="${w.lottie}" style="width: 52px; height: 52px;"></div>
+                </div>
+                <div class="stack-md" style="gap: 3px; flex: 1; min-width: 0;">
+                  <div class="row-between" style="gap: 6px;">
+                    <strong style="font-size: 13px; color: var(--text-primary);">${w.title}</strong>
+                    ${w.badge}
+                  </div>
+                  <span class="bl-body-sm" style="font-size: 11.5px; line-height: 1.4;">${w.metric}</span>
+                  ${w.quickApprove ? `<span style="font-size: 11.5px; font-weight: 600; color: var(--bl-purple-500); margin-top: 2px;">Click to approve now &rarr;</span>` : ''}
+                </div>
+              </div>
+            `).join('')}
           </div>
         </section>
 
@@ -1454,7 +1664,10 @@ window.BL_CLIENT_VIEW = (function () {
                   </div>
                   <span class="bl-body-sm" style="font-size: 12px;">${item.sub}</span>
                 </div>
-                <button type="button" class="bl-btn bl-btn-outline bl-btn-sm" data-cv-switchtab="${item.tab}">${item.btn}</button>
+                <div class="row-wrap" style="gap: 6px;">
+                  ${item.quickApprove ? `<button type="button" class="bl-btn bl-btn-primary bl-btn-sm" data-cv-quick-approve="1">Approve now</button>` : ''}
+                  <button type="button" class="bl-btn bl-btn-outline bl-btn-sm" data-cv-switchtab="${item.tab}">${item.btn}</button>
+                </div>
               </div>
             `).join('')}
           </div>
@@ -1490,6 +1703,39 @@ window.BL_CLIENT_VIEW = (function () {
       }
       window.lottie.loadAnimation(opts);
     });
+  }
+
+  let celebrationTimer = null;
+  function showToppyCelebration(lottieName, title, subtitle) {
+    let toast = document.getElementById('cv-celebration-toast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'cv-celebration-toast';
+      toast.className = 'cv-celebration-toast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toast);
+    }
+    toast.innerHTML = `
+      <div class="cv-celebration-lottie">
+        <div data-lottie="${lottieName}" style="width: 62px; height: 62px;"></div>
+      </div>
+      <div class="stack-md" style="gap: 2px; flex: 1; min-width: 0;">
+        <strong style="font-size: 13.5px; color: var(--text-primary);">${title}</strong>
+        <span class="bl-body-sm" style="font-size: 12px; line-height: 1.35;">${subtitle}</span>
+      </div>
+      <button type="button" class="cv-celebration-close" aria-label="Dismiss">&times;</button>
+    `;
+    const closeBtn = toast.querySelector('.cv-celebration-close');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => toast.classList.remove('is-visible'));
+    }
+    mountClientLotties(toast);
+    requestAnimationFrame(() => toast.classList.add('is-visible'));
+    clearTimeout(celebrationTimer);
+    celebrationTimer = setTimeout(() => {
+      toast.classList.remove('is-visible');
+    }, 4200);
   }
 
   function getVisibleTabs() {
@@ -1623,18 +1869,23 @@ window.BL_CLIENT_VIEW = (function () {
               `).join('')}
             </nav>
 
-            <div class="cv-toppy-card">
-              <div style="display: flex; align-items: center; gap: 10px;">
-                <div data-lottie="Toppy-waiting" style="width: 48px; height: 48px; flex-shrink: 0;"></div>
-                <div class="stack-md" style="gap: 2px;">
-                  <strong style="font-size: 12.5px;">Toppy Assistant</strong>
-                  <span class="bl-body-sm" style="font-size: 11px;">Profile healthy &middot; ${client.profileScore}/100</span>
+            ${(() => {
+              const toppy = getToppyAssistantState(client);
+              return `
+                <div class="cv-toppy-card">
+                  <div style="display: flex; align-items: center; gap: 10px;">
+                    <div data-lottie="${toppy.lottie}" style="width: 56px; height: 56px; flex-shrink: 0;"></div>
+                    <div class="stack-md" style="gap: 2px;">
+                      <strong style="font-size: 12.5px;">${toppy.title}</strong>
+                      <span class="bl-body-sm" style="font-size: 11px;">${toppy.status}</span>
+                    </div>
+                  </div>
+                  <p class="bl-body-sm" style="font-size: 11.5px; margin: 0;">
+                    ${toppy.message}
+                  </p>
                 </div>
-              </div>
-              <p class="bl-body-sm" style="font-size: 11.5px; margin: 0;">
-                Need help? Upload photos or approve your next post — your agency team handles the rest.
-              </p>
-            </div>
+              `;
+            })()}
           </aside>
 
           <div class="cv-main-col">
@@ -1858,8 +2109,50 @@ window.BL_CLIENT_VIEW = (function () {
     if (pubBtn) {
       pubBtn.addEventListener('click', () => {
         cvState.nextPostApproved = true;
-        ctx.showToast('Approved & scheduled post to Google Business Profile');
+        showToppyCelebration('07-Toppy-success', 'Google post approved!', 'Scheduled for automatic publishing. +1 Daily Win!');
         rerender();
+      });
+    }
+
+    // Home Achievements & Quick Approve bindings
+    root.querySelectorAll('[data-cv-ach-period]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        cvState.achievementPeriod = btn.dataset.cvAchPeriod;
+        rerender();
+      });
+    });
+
+    root.querySelectorAll('[data-cv-quick-approve]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        if (cvState.readOnlyPreview) {
+          cvState.readOnlyPreview = false;
+        }
+        cvState.nextPostApproved = true;
+        showToppyCelebration('07-Toppy-success', 'Daily Win Unlocked!', 'Your next Google post is approved & scheduled.');
+        rerender();
+      });
+    });
+
+    const celebrateBtn = document.getElementById('cv-btn-celebrate');
+    if (celebrateBtn) {
+      celebrateBtn.addEventListener('click', () => {
+        const isToday = cvState.achievementPeriod !== 'week';
+        if (isToday) {
+          showToppyCelebration(
+            cvState.nextPostApproved ? '07-Toppy-success' : '11-Toppy-new-review',
+            cvState.nextPostApproved ? 'Today’s Checklist Complete!' : '6-Day Momentum Streak!',
+            cvState.nextPostApproved
+              ? 'All daily wins are done — your profile is growing on autopilot.'
+              : '1 new 5★ review answered & 4 local trips completed today!'
+          );
+        } else {
+          showToppyCelebration(
+            '09-Toppy-top-3',
+            'Top 3 Weekly Momentum!',
+            '+3 avg Map positions and 100% review reply rate this week.'
+          );
+        }
       });
     }
 
@@ -1962,7 +2255,7 @@ window.BL_CLIENT_VIEW = (function () {
           img: 'assets/cover-windows.jpg',
           time: 'Just now'
         });
-        ctx.showToast('Photo uploaded — sent to agency review queue');
+        showToppyCelebration('05-Toppy-got-it', 'Photo sent to your team!', 'Your agency will optimize and schedule it soon.');
         rerender();
       });
     }

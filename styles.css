@@ -2915,6 +2915,208 @@ body.cp-client-body {
   flex-wrap: wrap;
 }
 
+/* Interactive Daily & Weekly Achievements Hub */
+.cv-achievements-card {
+  background: var(--bg-surface);
+  border-radius: 12px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border: 1px solid var(--border-subtle);
+}
+.cv-ach-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.cv-streak-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: rgba(245, 158, 11, 0.14);
+  color: #B45309;
+}
+[data-theme="dark"] .cv-streak-pill {
+  background: rgba(245, 158, 11, 0.2);
+  color: #FCD34D;
+}
+.cv-ach-hero {
+  background: var(--gradient-card-glow), var(--bg-surface-subtle);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 16px;
+  align-items: center;
+}
+.cv-ach-lottie-box {
+  width: 78px;
+  height: 78px;
+  border-radius: 14px;
+  background: var(--bg-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+.cv-ach-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.cv-ach-progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.2);
+  overflow: hidden;
+}
+.cv-ach-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8B5CF6, #10B981);
+  transition: width 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cv-ach-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.cv-ach-grid.is-4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cv-ach-item {
+  background: var(--bg-surface-subtle);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+}
+.cv-ach-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(139, 92, 246, 0.28);
+  background: var(--bg-surface);
+}
+.cv-ach-item.is-done {
+  border-color: rgba(16, 185, 129, 0.24);
+}
+.cv-ach-item.is-pending {
+  border-color: rgba(245, 158, 11, 0.3);
+}
+.cv-ach-mini-lottie {
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+/* Crop generous 1080x1440 Lottie canvas padding so Toppy fills the frame sharply */
+.cv-ach-lottie-box [data-lottie],
+.cv-ach-mini-lottie [data-lottie],
+.cv-celebration-lottie [data-lottie],
+.cv-toppy-card [data-lottie],
+.cv-home-welcome [data-lottie] {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cv-ach-lottie-box [data-lottie] svg,
+.cv-ach-mini-lottie [data-lottie] svg,
+.cv-celebration-lottie [data-lottie] svg,
+.cv-toppy-card [data-lottie] svg,
+.cv-home-welcome [data-lottie] svg {
+  transform: scale(1.75);
+  transform-origin: center center;
+}
+.cv-ach-lottie-box [data-lottie="Toppy-cars-arrive"] svg,
+.cv-ach-mini-lottie [data-lottie="Toppy-cars-arrive"] svg,
+.cv-celebration-lottie [data-lottie="Toppy-cars-arrive"] svg,
+.cv-toppy-card [data-lottie="Toppy-cars-arrive"] svg {
+  transform: scale(1.22);
+}
+
+/* Floating Toppy Celebration Card */
+.cv-celebration-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1200;
+  width: min(360px, calc(100vw - 32px));
+  background: var(--bg-surface);
+  border: 1px solid rgba(139, 92, 246, 0.28);
+  border-radius: 14px;
+  padding: 12px 14px;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  transform: translateY(16px) scale(0.97);
+  pointer-events: none;
+  transition: opacity 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cv-celebration-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.cv-celebration-lottie {
+  width: 66px;
+  height: 66px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--gradient-card-glow), var(--bg-surface-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.cv-celebration-close {
+  border: none;
+  background: transparent;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  padding: 4px;
+  font-size: 16px;
+  line-height: 1;
+  align-self: flex-start;
+}
+.cv-celebration-close:hover {
+  color: var(--text-primary);
+}
+
+@media (max-width: 780px) {
+  .cv-ach-hero {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+  .cv-ach-grid,
+  .cv-ach-grid.is-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 960px) {
   .cv-platform-grid {
     grid-template-columns: 1fr;
@@ -3655,5 +3857,41 @@ body.cp-client-body {
 }
 .bl-toast-undo:hover {
   background: rgba(255, 255, 255, 0.28);
+}
+
+/* Unified Multi-Level Breadcrumbs */
+.bl-breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.bl-crumb-btn {
+  border: none;
+  background: transparent;
+  padding: 2px 6px;
+  margin-left: -6px;
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+.bl-crumb-btn:hover {
+  background: var(--bg-surface-subtle);
+  color: var(--bl-purple-600);
+}
+.bl-crumb-sep {
+  color: var(--text-muted);
+  opacity: 0.65;
+  user-select: none;
+}
+.bl-crumb-cur {
+  color: var(--text-primary);
+  font-weight: 600;
 }
 

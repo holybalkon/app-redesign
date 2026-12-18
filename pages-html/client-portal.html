@@ -5232,6 +5232,42 @@ body.cp-client-body {
   background: rgba(255, 255, 255, 0.28);
 }
 
+/* Unified Multi-Level Breadcrumbs */
+.bl-breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.bl-crumb-btn {
+  border: none;
+  background: transparent;
+  padding: 2px 6px;
+  margin-left: -6px;
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+.bl-crumb-btn:hover {
+  background: var(--bg-surface-subtle);
+  color: var(--bl-purple-600);
+}
+.bl-crumb-sep {
+  color: var(--text-muted);
+  opacity: 0.65;
+  user-select: none;
+}
+.bl-crumb-cur {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
 
 </style>
 </head>
